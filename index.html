@@ -299,7 +299,7 @@
               </span>
             </div>
             <p class="text-sky-100 text-xs sm:text-sm font-bold mt-0.5">
-              Smart Trash Bin Monitor · Sensor IR &amp; Servo Otomatis
+              Dashboard Tempat Sampah Pintar · Sensor IR P5 &amp; Servo P2
             </p>
           </div>
         </div>
@@ -317,7 +317,7 @@
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
             </svg>
-            <span id="btn-ble-label">Hubungkan Bluetooth</span>
+            <span id="btn-ble-label">Hubungkan Micro:bit</span>
           </button>
 
           <!-- Tombol Kecil Scan Semua (Fallback Filter) -->
@@ -372,11 +372,11 @@
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] border-[2.5px] border-navy text-xl shadow-[0_3px_0_#0F295C]">🗑️</span>
             <div>
               <h2 class="font-display font-bold text-xl text-navy leading-tight">Visual Tong Sampah</h2>
-              <p class="text-xs font-bold text-navy/65">Naik +10% setiap deteksi Sensor IR</p>
+              <p class="text-xs font-bold text-navy/65">Naik +10% tiap buka (IR P5 / Tombol)</p>
             </div>
           </div>
           <span id="bin-lid-pill" class="play-pill px-3 py-1 text-xs sm:text-sm font-display font-bold bg-emerald-100 text-emerald-800">
-            📁 Tertutup
+            Servo P2: 0° Tertutup
           </span>
         </div>
 
@@ -528,33 +528,29 @@
         <!-- Bar Titik 1-10 -->
         <div id="bin-dots-bar" class="w-full grid grid-cols-10 gap-1.5 my-3" aria-label="Progres 10 langkah kapasitas tong"></div>
 
+        <!-- Panel Kontrol Servo P2 (Buka +1 & Tutup 0°) -->
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <button id="btn-lid-open" class="play-btn bg-gradient-to-b from-[#34D399] to-[#10B981] text-white font-bold py-3 px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>📂</span>
+            <span>Buka Tutup (+1)</span>
+          </button>
+          <button id="btn-lid-close" class="play-btn bg-gradient-to-b from-[#38BDF8] to-[#2563EB] text-white font-bold py-3 px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            <span>📁</span>
+            <span>Tutup (0°)</span>
+          </button>
+        </div>
+
         <!-- Tombol Utama Emas Besar: Reset Tong -->
         <button id="btn-reset-bin" class="w-full play-btn py-3.5 px-4 bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] text-navy font-bold text-base sm:text-lg flex items-center justify-center gap-2">
           <span class="text-xl">♻️</span>
           <span>Sudah Dibuang / Reset Tong</span>
         </button>
 
-        <!-- Panel Kontrol Tutup & Sensor IR (3 Tombol Rapi) -->
-        <div class="mt-3.5 grid grid-cols-3 gap-2.5">
-          <button id="btn-lid-open" class="play-btn bg-gradient-to-b from-[#34D399] to-[#10B981] text-white font-bold py-2.5 px-2 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1">
-            <span>📂</span>
-            <span>Buka Tutup</span>
-          </button>
-          <button id="btn-lid-close" class="play-btn bg-gradient-to-b from-[#38BDF8] to-[#2563EB] text-white font-bold py-2.5 px-2 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1">
-            <span>📁</span>
-            <span>Tutup</span>
-          </button>
-          <button id="btn-ir-lock" role="switch" aria-checked="false" class="play-btn bg-white text-navy font-bold py-2.5 px-2 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1">
-            <span id="ir-lock-icon">🔓</span>
-            <span id="ir-lock-text">Kunci IR: OFF</span>
-          </button>
-        </div>
-
-        <!-- Tombol Simulasi Sensor IR (Tampil saat Mode Simulasi ON) -->
+        <!-- Tombol Simulasi Sensor IR P5 (Tampil saat Mode Simulasi ON) -->
         <div id="sim-action-box" class="mt-3.5 pt-3.5 border-t-2 border-dashed border-navy/25">
           <button id="btn-sim-ir" class="w-full play-btn bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#2563EB] text-white font-bold py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
             <span class="text-lg">👋</span>
-            <span>Simulasi Sensor IR (+1 Sampah)</span>
+            <span>Simulasi Sensor IR P5 (+1 Sampah)</span>
           </button>
         </div>
       </section>
@@ -568,18 +564,18 @@
         <div class="grid grid-cols-3 gap-3">
           <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-[#E0F2FE] text-center">
             <span class="text-xl sm:text-2xl block mb-1">🗑️</span>
-            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Isi Saat Ini</p>
+            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Isi Tong</p>
             <p id="stat-current" class="font-display font-bold text-xl sm:text-2xl text-royal mt-0.5">0/10</p>
+          </div>
+          <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-emerald-50 text-center">
+            <span class="text-xl sm:text-2xl block mb-1">📊</span>
+            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Kapasitas</p>
+            <p id="stat-capacity" class="font-display font-bold text-xl sm:text-2xl text-mint mt-0.5">0%</p>
           </div>
           <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-[#FEF3C7] text-center">
             <span class="text-xl sm:text-2xl block mb-1">⭐</span>
             <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Total Hari Ini</p>
             <p id="stat-today" class="font-display font-bold text-xl sm:text-2xl text-gold mt-0.5">0</p>
-          </div>
-          <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-emerald-50 text-center">
-            <span class="text-xl sm:text-2xl block mb-1">♻️</span>
-            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Dikosongkan</p>
-            <p id="stat-emptied" class="font-display font-bold text-xl sm:text-2xl text-mint mt-0.5">0x</p>
           </div>
         </div>
 
@@ -631,13 +627,18 @@
 
         <!-- Daftar Riwayat Aktivitas Terbaru -->
         <div class="play-card p-4 sm:p-5 bg-gradient-to-b from-white to-[#E0F2FE]/45 flex-1 flex flex-col">
-          <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
             <h3 class="font-display font-bold text-base sm:text-lg text-navy flex items-center gap-2">
               <span>📝</span> Riwayat Aktivitas
             </h3>
-            <span id="history-badge" class="play-pill px-2.5 py-0.5 text-xs font-display font-bold bg-[#FEF3C7] text-navy">
-              0 aktivitas
-            </span>
+            <div class="flex items-center gap-2">
+              <span id="history-badge" class="play-pill px-2.5 py-0.5 text-xs font-display font-bold bg-[#FEF3C7] text-navy">
+                0 aktivitas
+              </span>
+              <button id="btn-clear-history" class="play-btn bg-white text-navy font-bold px-2.5 py-1 text-xs">
+                🧹 Bersihkan
+              </button>
+            </div>
           </div>
           <ul id="activity-list" class="nice-scroll flex-1 max-h-44 overflow-y-auto space-y-2 pr-1 text-xs sm:text-sm font-bold">
             <li id="activity-empty" class="text-center py-6 text-navy/55 font-semibold">
@@ -692,6 +693,8 @@
          1. KONSTANTA & STATE APLIKASI
       ======================================================= */
       const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+      const UART_TX_CHAR_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+      const UART_RX_CHAR_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
       const MAX_TRASH = 10;
 
       const state = {
@@ -712,9 +715,7 @@
         simMode: true,          // Default ON agar langsung bisa dicoba
         trashCount: 0,
         todayTotal: 0,
-        emptiedCount: 0,
         lidOpen: false,
-        irLocked: false,
         lidTimer: null,
 
         // Data Grafik & Riwayat
@@ -765,17 +766,15 @@
         btnResetBin: document.getElementById('btn-reset-bin'),
         btnLidOpen: document.getElementById('btn-lid-open'),
         btnLidClose: document.getElementById('btn-lid-close'),
-        btnIrLock: document.getElementById('btn-ir-lock'),
-        irLockIcon: document.getElementById('ir-lock-icon'),
-        irLockText: document.getElementById('ir-lock-text'),
         simActionBox: document.getElementById('sim-action-box'),
         btnSimIr: document.getElementById('btn-sim-ir'),
 
         // Kolom Kanan (Statistik, Grafik, Riwayat)
         statCurrent: document.getElementById('stat-current'),
+        statCapacity: document.getElementById('stat-capacity'),
         statToday: document.getElementById('stat-today'),
-        statEmptied: document.getElementById('stat-emptied'),
         btnClearChart: document.getElementById('btn-clear-chart'),
+        btnClearHistory: document.getElementById('btn-clear-history'),
         chartWrapper: document.getElementById('chart-wrapper'),
         chartCanvas: document.getElementById('trash-chart-canvas'),
         chartTooltip: document.getElementById('chart-tooltip'),
@@ -846,11 +845,12 @@
         } else if (dir === 'ERR') {
           color = 'text-rose-400';
         }
+
         line.className = color;
         line.textContent = `[${nowTimeStr()}] [${dir}] ${text}`;
         el.logOutput.appendChild(line);
 
-        while (el.logOutput.children.length > 120) {
+        while (el.logOutput.children.length > 150) {
           el.logOutput.removeChild(el.logOutput.firstChild);
         }
         el.logOutput.scrollTop = el.logOutput.scrollHeight;
@@ -860,20 +860,24 @@
          4. CEK DUKUNGAN WEB BLUETOOTH
       ======================================================= */
       function checkBluetoothSupport() {
-        const isSecure = window.isSecureContext;
-        const hasBLE = 'bluetooth' in navigator;
-        if (!hasBLE || !isSecure) {
+        const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!window.isSecureContext && !isLocalhost) {
           el.bleBanner.classList.remove('hidden');
-          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-          if (!isSecure) {
-            el.bleBannerTitle.textContent = 'Halaman dibuka lewat koneksi non-HTTPS';
-            el.bleBannerDesc.innerHTML = 'Web Bluetooth membutuhkan <b>HTTPS</b> (atau <b>localhost</b>). Deploy ke Vercel/Netlify/GitHub Pages agar Bluetooth aktif. Saat ini kamu tetap bisa mengetes pakai <b>Mode Simulasi</b>!';
-          } else if (isIOS) {
-            el.bleBannerTitle.textContent = 'Safari / iPhone belum mendukung Web Bluetooth';
-            el.bleBannerDesc.innerHTML = 'Gunakan <b>Google Chrome</b> di Laptop/Android atau browser <b>Bluefy</b> di iPhone. Sementara ini kamu bisa langsung mencoba <b>Mode Simulasi</b>!';
-          }
+          el.bleBannerTitle.textContent = 'Web Bluetooth membutuhkan koneksi HTTPS';
+          el.bleBannerDesc.innerHTML =
+            'Buka web ini melalui <b>HTTPS</b> atau <b>localhost</b> di Google Chrome / Microsoft Edge. Sementara itu kamu tetap bisa memakai <b>Mode Simulasi</b>.';
           return false;
         }
+
+        if (!('bluetooth' in navigator)) {
+          el.bleBanner.classList.remove('hidden');
+          el.bleBannerTitle.textContent = 'Browser belum mendukung Web Bluetooth';
+          el.bleBannerDesc.innerHTML =
+            'Buka web ini di <b>Google Chrome</b> atau <b>Microsoft Edge</b> (bukan Safari/iPhone, Firefox, atau iframe preview). Kamu tetap bisa mencoba seluruh fitur dengan <b>Mode Simulasi</b> yang sudah aktif!';
+          return false;
+        }
+
+        el.bleBanner.classList.add('hidden');
         return true;
       }
 
@@ -912,7 +916,7 @@
           const service = await server.getPrimaryService(UART_SERVICE_UUID);
           state.service = service;
 
-          // Auto-deteksi karakteristik Notify/Indicate (RX) & Write (TX)
+          // Auto-deteksi karakteristik Notify/Indicate (TX) & Write (RX) + fallback UUID standar Micro:bit
           const chars = await service.getCharacteristics();
           let foundWrite = null;
           let foundNotify = null;
@@ -929,7 +933,14 @@
           }
 
           if (!foundWrite) {
-            throw new Error('Karakteristik tulis (TX) tidak ditemukan pada layanan UART.');
+            try { foundWrite = await service.getCharacteristic(UART_RX_CHAR_UUID); } catch (_) {}
+          }
+          if (!foundNotify) {
+            try { foundNotify = await service.getCharacteristic(UART_TX_CHAR_UUID); } catch (_) {}
+          }
+
+          if (!foundWrite) {
+            throw new Error('Karakteristik tulis (RX) tidak ditemukan pada layanan UART.');
           }
 
           state.writeChar = foundWrite;
@@ -1067,56 +1078,67 @@
       }
 
       function processIncomingLine(line) {
-        // 1. SAMPAH:<angka>
-        if (line.startsWith('SAMPAH:')) {
-          const val = parseInt(line.slice(7), 10);
-          if (Number.isNaN(val)) return;
-          const clamped = Math.max(0, Math.min(MAX_TRASH, val));
+        const clean = line.trim();
+        if (!clean) return;
 
+        // 1. Format "SAMPAH:<angka>" atau angka mentah "0".."10"
+        let parsedVal = null;
+        if (clean.toUpperCase().startsWith('SAMPAH:')) {
+          parsedVal = parseInt(clean.slice(7).trim(), 10);
+        } else if (/^\d+$/.test(clean)) {
+          parsedVal = parseInt(clean, 10);
+        }
+
+        if (parsedVal !== null && !Number.isNaN(parsedVal)) {
+          const clamped = Math.max(0, Math.min(MAX_TRASH, parsedVal));
           if (clamped === 0) {
-            applyBinReset(false);
+            if (state.trashCount > 0) applyBinReset(false);
           } else if (clamped > state.trashCount) {
+            // Idempoten: hanya proses jika angka baru lebih besar (misal dari sensor IR P5 fisik)
             const added = clamped - state.trashCount;
             state.trashCount = clamped;
             state.todayTotal += added;
-            pushChartPoint(clamped, clamped >= MAX_TRASH ? 'full' : 'add', `Sampah #${clamped}`);
-            pushActivity(`Sampah #${clamped} masuk via Sensor IR`, `+${added}`, 'blue');
-            triggerLidOpenThenClose(1500);
+            pushChartPoint(clamped, clamped >= MAX_TRASH ? 'full' : 'add', `IR P5 #${clamped}`);
+            pushActivity(`Sampah #${clamped} masuk via Sensor IR P5`, `+${added}`, 'blue');
+            triggerLidOpenThenClose(1000);
             fireConfetti(clamped >= MAX_TRASH ? 75 : 38);
 
             if (clamped >= MAX_TRASH) {
-              pushActivity('Tong penuh 10/10 — Tutup terkunci', 'PENUH', 'red');
-              showToast('TONG PENUH (10/10)! Tutup otomatis terkunci.', 'error', 4000);
+              pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
+              showToast('PENUH (10/10) — Servo Terkunci! Kosongkan tong dulu.', 'error', 4000);
               triggerBinShake();
             } else {
               showToast(`Sampah #${clamped} masuk! (${clamped * 10}%)`, 'success', 2200);
             }
             renderAll();
-          } else {
-            state.trashCount = clamped;
-            renderAll();
           }
           return;
         }
 
-        // 2. PENUH
-        if (line.startsWith('PENUH')) {
+        // 2. Format "RESET"
+        if (clean.toUpperCase().startsWith('RESET')) {
+          applyBinReset(false);
+          return;
+        }
+
+        // 3. Format "PENUH"
+        if (clean.toUpperCase().startsWith('PENUH')) {
           const alreadyFull = state.trashCount >= MAX_TRASH;
           state.trashCount = MAX_TRASH;
           setLidOpen(false);
           triggerBinShake();
           if (!alreadyFull) {
             pushChartPoint(MAX_TRASH, 'full', 'Penuh 10/10');
-            pushActivity('Tong penuh 10/10 — Tutup terkunci', 'PENUH', 'red');
+            pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
           }
-          showToast('TONG SAMPAH PENUH (10/10)! Tutup terkunci.', 'error', 4000);
+          showToast('PENUH (10/10) — Servo Terkunci!', 'error', 4000);
           renderAll();
           return;
         }
 
-        // 3. DATA:<jarak>,<jumlahSampah>,<mode> -> sinkronisasi diam-diam index 1
-        if (line.startsWith('DATA:')) {
-          const parts = line.slice(5).split(',');
+        // 4. Format "DATA:<jarak>,<jumlahSampah>,<mode>"
+        if (clean.toUpperCase().startsWith('DATA:')) {
+          const parts = clean.slice(5).split(',');
           if (parts.length >= 2) {
             const val = parseInt(parts[1], 10);
             if (!Number.isNaN(val)) {
@@ -1132,7 +1154,7 @@
       }
 
       /* =======================================================
-         6. MODE SIMULASI & AKSI TONG SAMPAH
+         6. MODE SIMULASI & AKSI TONG SAMPAH (SESUAI MAKECODE)
       ======================================================= */
       function setSimMode(enable, silent = false) {
         state.simMode = enable;
@@ -1141,7 +1163,7 @@
 
         if (enable) {
           el.btnSimToggle.className = 'play-btn bg-mint text-white font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
-          if (!silent) showToast('Mode Simulasi AKTIF! Klik Simulasi Sensor IR untuk tes.', 'success');
+          if (!silent) showToast('Mode Simulasi AKTIF! Klik Simulasi Sensor IR P5 untuk tes.', 'success');
         } else {
           el.btnSimToggle.className = 'play-btn bg-[#0F295C] text-sky-200 font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
           if (!silent) showToast('Mode Simulasi dimatikan.', 'info');
@@ -1151,48 +1173,58 @@
 
       function handleSimulatedCommand(cmd) {
         if (cmd === 'buka') {
-          if (state.trashCount >= MAX_TRASH) {
-            processIncomingLine('PENUH');
-          } else {
-            setLidOpen(true);
-            addLog('RX', '(Sim) Tutup dibuka manual');
-          }
+          addLog('RX', '(Sim) Servo P2 = 90° -> auto 0°');
         } else if (cmd === 'tutup') {
           setLidOpen(false);
-          addLog('RX', '(Sim) Tutup ditutup manual');
-        } else if (cmd === 'kunci') {
-          addLog('RX', '(Sim) Sensor IR dikunci');
-        } else if (cmd === 'buka_kunci') {
-          addLog('RX', '(Sim) Kunci Sensor IR dibuka');
+          addLog('RX', '(Sim) Servo P2 = 0°');
         } else if (cmd === 'reset') {
           applyBinReset(true);
         }
       }
 
-      function simulateIrEntry() {
-        if (state.irLocked) {
-          showToast('Sensor IR sedang dikunci! Matikan Kunci IR dulu.', 'warn');
+      function handleManualOpen() {
+        if (state.trashCount >= MAX_TRASH) {
+          triggerBinShake();
+          showToast('PENUH (10/10) — Servo Terkunci! Reset tong terlebih dahulu.', 'error', 3800);
           return;
         }
+        // Optimistik sesuai MakeCode: if jumlahBuka < 10: servo P2 = 90; jumlahBuka += 1
+        sendCommand('buka');
+        const nextVal = state.trashCount + 1;
+        state.trashCount = nextVal;
+        state.todayTotal += 1;
+        pushChartPoint(nextVal, nextVal >= MAX_TRASH ? 'full' : 'add', `Buka Manual #${nextVal}`);
+        pushActivity(`Buka Manual Servo P2 (90°) — Sampah #${nextVal}`, '+1', 'blue');
+        triggerLidOpenThenClose(1000);
+        fireConfetti(nextVal >= MAX_TRASH ? 75 : 38);
+
+        if (nextVal >= MAX_TRASH) {
+          pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
+          showToast('PENUH (10/10) — Servo Terkunci! Kosongkan tong dulu.', 'error', 4000);
+          triggerBinShake();
+        } else {
+          showToast(`Servo P2 terbuka (90°)! Isi tong: ${nextVal}/10`, 'success', 2200);
+        }
+        renderAll();
+      }
+
+      function simulateIrEntry() {
         if (state.trashCount >= MAX_TRASH) {
-          addLog('RX', 'PENUH (Simulasi)');
+          addLog('RX', 'PENUH (Simulasi IR P5)');
           processIncomingLine('PENUH');
           return;
         }
         const nextVal = state.trashCount + 1;
-        addLog('RX', `SAMPAH:${nextVal} (Simulasi)`);
+        addLog('RX', `SAMPAH:${nextVal} (Simulasi IR P5)`);
         processIncomingLine(`SAMPAH:${nextVal}`);
       }
 
       function applyBinReset(fromUser = true) {
         clearTimeout(state.lidTimer);
         state.trashCount = 0;
-        state.irLocked = false;
         setLidOpen(false);
-        updateIrLockUI();
 
         if (fromUser) {
-          state.emptiedCount++;
           pushChartPoint(0, 'reset', 'Dikosongkan');
           pushActivity('Tong dikosongkan & di-reset ke 0/10', 'RESET', 'green');
           fireConfetti(65);
@@ -1201,7 +1233,7 @@
         renderAll();
       }
 
-      function triggerLidOpenThenClose(ms = 1500) {
+      function triggerLidOpenThenClose(ms = 1000) {
         clearTimeout(state.lidTimer);
         setLidOpen(true);
         state.lidTimer = setTimeout(() => {
@@ -1248,34 +1280,21 @@
             el.bleStatusDot.className = 'w-3 h-3 rounded-full bg-slate-400 border-2 border-navy';
             el.bleStatusText.textContent = 'Terputus';
           }
-          el.btnBleLabel.textContent = 'Hubungkan Bluetooth';
+          el.btnBleLabel.textContent = 'Hubungkan Micro:bit';
           el.btnBleConnect.className = 'play-btn bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] text-navy font-bold px-4 py-2 text-sm flex items-center gap-2';
         }
       }
 
       function updateLidPill() {
         if (state.trashCount >= MAX_TRASH) {
-          el.binLidPill.textContent = '🔒 Terkunci Penuh';
+          el.binLidPill.textContent = '🔒 Servo P2: Terkunci (10/10)';
           el.binLidPill.className = 'play-pill px-3 py-1 text-xs sm:text-sm font-display font-bold bg-coral text-white';
         } else if (state.lidOpen) {
-          el.binLidPill.textContent = '📂 Terbuka';
+          el.binLidPill.textContent = '📂 Servo P2: 90° Terbuka';
           el.binLidPill.className = 'play-pill px-3 py-1 text-xs sm:text-sm font-display font-bold bg-skyPop text-navy';
         } else {
-          el.binLidPill.textContent = '📁 Tertutup';
+          el.binLidPill.textContent = '📁 Servo P2: 0° Tertutup';
           el.binLidPill.className = 'play-pill px-3 py-1 text-xs sm:text-sm font-display font-bold bg-emerald-100 text-emerald-800';
-        }
-      }
-
-      function updateIrLockUI() {
-        el.btnIrLock.setAttribute('aria-checked', String(state.irLocked));
-        if (state.irLocked) {
-          el.irLockIcon.textContent = '🔒';
-          el.irLockText.textContent = 'Kunci IR: ON';
-          el.btnIrLock.className = 'play-btn bg-coral text-white font-bold py-2.5 px-2 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1';
-        } else {
-          el.irLockIcon.textContent = '🔓';
-          el.irLockText.textContent = 'Kunci IR: OFF';
-          el.btnIrLock.className = 'play-btn bg-white text-navy font-bold py-2.5 px-2 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1';
         }
       }
 
@@ -1305,8 +1324,11 @@
           : 'font-display font-bold text-3xl sm:text-4xl text-brightBlue';
 
         el.statCurrent.textContent = `${count}/${MAX_TRASH}`;
+        el.statCapacity.textContent = `${pct}%`;
         el.statToday.textContent = String(state.todayTotal);
-        el.statEmptied.textContent = `${state.emptiedCount}x`;
+
+        // Nonaktifkan tombol Buka jika penuh 10/10
+        el.btnLidOpen.disabled = isFull;
 
         // Pengisian gelombang SVG (0% = 155px, 100% = -4px)
         const maxOffset = 155;
@@ -1328,10 +1350,10 @@
           el.fillStopBot.setAttribute('stop-color', '#EF4444');
         }
 
-        // Ekspresi Wajah Tong
-        el.binFaceIdle.classList.toggle('hidden', count !== 0);
-        el.binFaceHappy.classList.toggle('hidden', count < 1 || count > 6);
-        el.binFaceAlmost.classList.toggle('hidden', count < 7 || count > 9);
+        // Ekspresi Wajah Tong (0-4 senang, 5-7 semangat, 8-9 hampir penuh, 10 penuh)
+        el.binFaceIdle.classList.toggle('hidden', count > 4);
+        el.binFaceHappy.classList.toggle('hidden', count < 5 || count > 7);
+        el.binFaceAlmost.classList.toggle('hidden', count < 8 || count > 9);
         el.binFaceFull.classList.toggle('hidden', count < 10);
         el.binPadlock.classList.toggle('hidden', !isFull);
 
@@ -1640,35 +1662,27 @@
         if (state.connected) applyBinReset(true);
       });
 
-      el.btnLidOpen.addEventListener('click', () => {
-        if (state.trashCount >= MAX_TRASH) {
-          triggerBinShake();
-          showToast('Tong sampah PENUH (10/10)! Tutup tidak bisa dibuka sebelum di-reset.', 'error', 3600);
-          return;
-        }
-        setLidOpen(true);
-        sendCommand('buka');
-      });
+      el.btnLidOpen.addEventListener('click', handleManualOpen);
 
       el.btnLidClose.addEventListener('click', () => {
+        clearTimeout(state.lidTimer);
         setLidOpen(false);
         sendCommand('tutup');
-      });
-
-      el.btnIrLock.addEventListener('click', () => {
-        state.irLocked = !state.irLocked;
-        updateIrLockUI();
-        sendCommand(state.irLocked ? 'kunci' : 'buka_kunci');
-        showToast(state.irLocked ? 'Sensor IR dikunci (tidak buka otomatis).' : 'Kunci Sensor IR dibuka.', 'info', 2200);
+        showToast('Perintah Tutup (0°) dikirim ke Servo P2.', 'info', 2000);
       });
 
       el.btnSimIr.addEventListener('click', simulateIrEntry);
 
       el.btnClearChart.addEventListener('click', () => {
         state.chartData = [];
-        state.activities = [];
         renderAll();
-        showToast('Grafik dan riwayat aktivitas berhasil dibersihkan!', 'info', 2400);
+        showToast('Grafik sampah berhasil dibersihkan!', 'info', 2200);
+      });
+
+      el.btnClearHistory.addEventListener('click', () => {
+        state.activities = [];
+        renderActivities();
+        showToast('Riwayat aktivitas berhasil dibersihkan!', 'info', 2200);
       });
 
       el.btnToggleLog.addEventListener('click', () => {
@@ -1701,7 +1715,6 @@
         initBinDots();
         checkBluetoothSupport();
         setSimMode(true, true);
-        updateIrLockUI();
         renderAll();
       });
     })();
