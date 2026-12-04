@@ -814,11 +814,16 @@
       </button>
 
       <div id="log-drawer-body" class="hidden border-t-[3px] border-navy bg-[#0F295C] p-3.5 sm:p-4 text-blue-100">
-        <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-2.5">
           <p class="text-xs font-bold text-sky-300">Log komunikasi serial Micro:bit UART (Nordic Service)</p>
-          <button id="btn-clear-log" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-xs font-display font-bold text-goldBright transition-colors">
-            🗑️ Bersihkan Log
-          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-sync-ble" class="px-3 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 border border-sky-300/60 text-xs font-display font-bold text-white transition-colors">
+              🔄 Sync Data
+            </button>
+            <button id="btn-clear-log" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-xs font-display font-bold text-goldBright transition-colors">
+              🗑️ Bersihkan Log
+            </button>
+          </div>
         </div>
         <div id="log-output" class="log-scroll h-44 overflow-y-auto rounded-xl bg-[#091A3B] border border-sky-400/25 p-3 font-mono text-xs space-y-1">
           <div class="text-sky-300/80">[SYS] SweepyBin! siap. Mode Simulasi aktif — klik Hubungkan Micro:bit untuk sambung via Bluetooth.</div>
@@ -863,6 +868,7 @@
         connected: false,
         connecting: false,
         rxBuffer: '',
+        rxFlushTimer: null,
         writeQueue: Promise.resolve(),
         txCount: 0,
         rxCount: 0,
@@ -962,6 +968,7 @@
         logDrawerBody: document.getElementById('log-drawer-body'),
         logChevron: document.getElementById('log-chevron'),
         logOutput: document.getElementById('log-output'),
+        btnSyncBle: document.getElementById('btn-sync-ble'),
         btnClearLog: document.getElementById('btn-clear-log'),
         txCounter: document.getElementById('tx-counter'),
         rxCounter: document.getElementById('rx-counter'),
@@ -1193,6 +1200,11 @@
           updateConnectionUI('connected');
           showToast(`Terhubung ke ${device.name || 'BBC micro:bit'}!`, 'success');
           addLog('SYS', `Terhubung ke ${device.name || 'BBC micro:bit'}.`);
+
+          // Minta data jumlah sampah terbaru dari Micro:bit setelah terhubung
+          setTimeout(() => {
+            if (state.connected) sendCommand('sync');
+          }, 350);
         } catch (err) {
           state.connecting = false;
           state.connected = false;
@@ -1232,6 +1244,7 @@
         state.server = null;
         state.service = null;
         state.rxBuffer = '';
+        clearTimeout(state.rxFlushTimer);
         updateConnectionUI('disconnected');
         if (wasConnected) {
           showToast('Koneksi Bluetooth terputus.', 'warn');
@@ -1275,33 +1288,46 @@
         return true;
       }
 
-      async function writeChunk(ch, chunk) {
-        const p = ch.properties;
-        if (p.writeWithoutResponse && typeof ch.writeValueWithoutResponse === 'function') {
-          await ch.writeValueWithoutResponse(chunk);
-        } else if (p.write && typeof ch.writeValueWithResponse === 'function') {
-          await ch.writeValueWithResponse(chunk);
-        } else if (typeof ch.writeValue === 'function') {
-          await ch.writeValue(chunk);
+      async function writeChunk(char, chunk) {
+        if (char.properties.writeWithoutResponse && typeof char.writeValueWithoutResponse === 'function') {
+          await char.writeValueWithoutResponse(chunk);
+        } else if (typeof char.writeValueWithResponse === 'function') {
+          await char.writeValueWithResponse(chunk);
         } else {
-          throw new Error('Write GATT tidak didukung browser.');
+          await char.writeValue(chunk);
         }
       }
 
-      /* Line-Buffer Parser untuk Semua Format Data dari Micro:bit */
+      /* Line-Buffer Parser untuk Semua Format Data dari Micro:bit (support \r\n, \n, \r, & tanpa newline) */
+      function flushRxBuffer() {
+        const leftover = state.rxBuffer.replace(/[\r\n]/g, '').trim();
+        state.rxBuffer = '';
+        if (leftover.length > 0) {
+          addLog('RX', leftover);
+          processIncomingLine(leftover);
+        }
+      }
+
       function handleIncomingBLEData(event) {
         try {
           const str = textDecoder.decode(event.target.value, { stream: true });
-          state.rxBuffer += str;
+          // Normalisasi \r\n dan \r menjadi \n agar semua format delimiter MakeCode terbaca
+          state.rxBuffer += str.replace(/\r\n?/g, '\n');
 
           let idx;
           while ((idx = state.rxBuffer.indexOf('\n')) !== -1) {
-            const line = state.rxBuffer.slice(0, idx).replace(/\r/g, '').trim();
+            const line = state.rxBuffer.slice(0, idx).trim();
             state.rxBuffer = state.rxBuffer.slice(idx + 1);
             if (line.length > 0) {
               addLog('RX', line);
               processIncomingLine(line);
             }
+          }
+
+          // Fallback jika Micro:bit mengirim string tanpa karakter newline (uart_write_string)
+          clearTimeout(state.rxFlushTimer);
+          if (state.rxBuffer.trim().length > 0) {
+            state.rxFlushTimer = setTimeout(flushRxBuffer, 180);
           }
         } catch (err) {
           addLog('ERR', `Parse RX error: ${err.message}`);
@@ -1331,9 +1357,9 @@
           return;
         }
 
-        // 4. Format "SAMPAH:<n>", "JUMLAH:<n>", "COUNT:<n>", "BIN:<n>", atau angka murni "0".."10"
+        // 4. Format "SAMPAH:<n>", "JUMLAH:<n>", "JUMLAHBUKA:<n>", "IR:<n>", "BUKA:<n>", atau angka murni "0".."10"
         let parsedVal = null;
-        const prefixMatch = upper.match(/^(?:SAMPAH|JUMLAH|COUNT|BIN|TRASH)\s*[:=]\s*(\d+)/);
+        const prefixMatch = upper.match(/^(?:SAMPAH|JUMLAHBUKA|JUMLAH|COUNT|BIN|TRASH|IR|BUKA)\s*[:=\s]\s*(\d+)/);
         if (prefixMatch) {
           parsedVal = parseInt(prefixMatch[1], 10);
         } else if (/^\d+$/.test(clean)) {
@@ -1345,9 +1371,8 @@
           if (clamped > 0) state.hasRemoteNonZero = true;
 
           if (clamped === 0) {
-            // Jangan hapus hitungan jika baru saja ditekan manual atau Micro:bit tidak mengirim angka > 0
             const recentlyManual = Date.now() - state.lastManualActionAt < 3500;
-            if (state.trashCount > 0 && state.hasRemoteNonZero && !recentlyManual) {
+            if (state.trashCount > 0 && !recentlyManual) {
               applyBinReset(true);
             }
           } else if (clamped > state.trashCount) {
@@ -2080,6 +2105,15 @@
         el.logDrawerBody.classList.toggle('hidden', isOpen);
         el.btnToggleLog.setAttribute('aria-expanded', String(!isOpen));
         el.logChevron.textContent = isOpen ? '▼ Buka' : '▲ Tutup';
+      });
+
+      el.btnSyncBle.addEventListener('click', () => {
+        if (!state.connected) {
+          showToast('Hubungkan ke Micro:bit dulu untuk Sync Data.', 'warn', 2200);
+          return;
+        }
+        sendCommand('sync');
+        showToast('Meminta data terbaru dari Micro:bit...', 'info', 1800);
       });
 
       el.btnClearLog.addEventListener('click', () => {
