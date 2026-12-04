@@ -38,7 +38,7 @@
   </script>
 
   <style>
-    /* === BASE & NEO-PLAYFUL SKY-BLUE DOT PATTERN === */
+    /* === BASE & NEO-PLAYFUL SKY-BLUE & GOLD DOT PATTERN === */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -47,12 +47,13 @@
     body {
       font-family: 'Nunito', sans-serif;
       color: #0F295C;
-      background-color: #E0F2FE;
+      background-color: #DBEAFE;
       background-image:
-        radial-gradient(rgba(37, 99, 235, 0.14) 2px, transparent 2px),
-        radial-gradient(rgba(245, 158, 11, 0.16) 2px, transparent 2px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+        radial-gradient(rgba(37, 99, 235, 0.16) 2.2px, transparent 2.2px),
+        radial-gradient(rgba(245, 158, 11, 0.20) 2.2px, transparent 2.2px),
+        linear-gradient(180deg, #E0F2FE 0%, #DBEAFE 48%, #FEF9C3 100%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      background-position: 0 0, 16px 16px, 0 0;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -61,7 +62,7 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* === POP-TACTILE 3D CARDS & BUTTONS === */
+    /* === POP-TACTILE 3D CARDS, BADGES & BUTTONS === */
     .play-card {
       background: #FFFFFF;
       border: 3px solid #0F295C;
@@ -81,7 +82,7 @@
     }
 
     .play-btn:hover:not(:disabled) {
-      filter: brightness(1.04);
+      filter: brightness(1.05);
     }
 
     .play-btn:active:not(:disabled) {
@@ -100,28 +101,47 @@
       box-shadow: 0 3px 0 #0F295C;
     }
 
-    /* === DECORATIVE & INTERACTIVE ANIMATIONS === */
+    /* === ANIMASI CERIA & DEKORATIF === */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(6deg); }
+      50% { transform: translateY(-11px) rotate(7deg); }
     }
 
     @keyframes floatCloud {
       0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(14px); }
+      50% { transform: translateX(18px); }
     }
 
     @keyframes twinkle {
-      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.88; }
-      50% { transform: scale(1.25) rotate(14deg); opacity: 1; }
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.28) rotate(16deg); opacity: 1; }
     }
 
     @keyframes binShake {
       0%, 100% { transform: translateX(0) rotate(0deg); }
-      20% { transform: translateX(-6px) rotate(-2.5deg); }
-      40% { transform: translateX(6px) rotate(2.5deg); }
+      20% { transform: translateX(-6px) rotate(-3deg); }
+      40% { transform: translateX(6px) rotate(3deg); }
       60% { transform: translateX(-4px) rotate(-1.5deg); }
       80% { transform: translateX(4px) rotate(1.5deg); }
+    }
+
+    @keyframes binBouncePop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06, 0.94); }
+      65% { transform: scale(0.97, 1.04); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes numPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatPlusOne {
+      0% { opacity: 0; transform: translate(-50%, 12px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -8px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1); }
     }
 
     @keyframes waveSlideA {
@@ -136,9 +156,9 @@
 
     @keyframes bubbleRise {
       0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      20% { opacity: 0.85; }
-      85% { opacity: 0.7; }
-      100% { transform: translateY(-42px) scale(1.15); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-48px) scale(1.2); opacity: 0; }
     }
 
     @keyframes alertBounce {
@@ -146,32 +166,50 @@
       50% { transform: translateY(-3px); }
     }
 
-    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
-    .animate-float-cloud { animation: floatCloud 9s ease-in-out infinite; }
-    .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
-    .animate-alert-bounce { animation: alertBounce 1.4s ease-in-out infinite; }
-    .bin-shake { animation: binShake 0.45s ease-in-out 2; }
-    .wave-a { animation: waveSlideA 3.4s linear infinite; }
-    .wave-b { animation: waveSlideB 4.6s linear infinite; }
-    .bubble-1 { animation: bubbleRise 2.7s ease-in infinite; }
-    .bubble-2 { animation: bubbleRise 3.4s ease-in 0.8s infinite; }
-    .bubble-3 { animation: bubbleRise 3.0s ease-in 1.5s infinite; }
+    @keyframes ribbonWave {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
 
-    /* Hinged trash lid smooth transition */
+    .animate-float-slow { animation: floatSlow 5.2s ease-in-out infinite; }
+    .animate-float-cloud { animation: floatCloud 8.5s ease-in-out infinite; }
+    .animate-twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+    .animate-alert-bounce { animation: alertBounce 1.4s ease-in-out infinite; }
+    .animate-ribbon { animation: ribbonWave 4s ease-in-out infinite; }
+    .bin-shake { animation: binShake 0.45s ease-in-out 2; }
+    .bin-pop { animation: binBouncePop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .num-pop { animation: numPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .wave-a { animation: waveSlideA 3.2s linear infinite; }
+    .wave-b { animation: waveSlideB 4.4s linear infinite; }
+    .bubble-1 { animation: bubbleRise 2.5s ease-in infinite; }
+    .bubble-2 { animation: bubbleRise 3.2s ease-in 0.7s infinite; }
+    .bubble-3 { animation: bubbleRise 2.9s ease-in 1.4s infinite; }
+
+    .float-plus-badge {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      pointer-events: none;
+      z-index: 30;
+      animation: floatPlusOne 0.95s ease-out forwards;
+    }
+
+    /* Tutup tong berengsel */
     #bin-lid-group {
       transform-origin: 62px 104px;
-      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     #bin-lid-group.lid-open {
-      transform: rotate(-48deg) translateY(-6px);
+      transform: rotate(-50deg) translateY(-7px);
     }
 
-    /* Smooth fill level rising */
+    /* Pengisian cairan/warna tong sampah naik mulus */
     #bin-fill-group {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* Confetti canvas overlay */
+    /* Canvas konfeti overlay */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -222,31 +260,45 @@
   <!-- === TOAST NOTIFICATIONS (PENGGANTI ALERT) === -->
   <div id="toast-container" aria-live="polite"></div>
 
-  <!-- === BACKGROUND DECORATIVE ELEMENTS (AWAN, BINTANG EMAS, GELEMBUNG) === -->
+  <!-- === DEKORASI LATAR BELAKANG CERIA (AWAN, BINTANG EMAS, DAUN, GELEMBUNG) === -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <svg class="absolute top-6 -left-10 w-44 md:w-60 opacity-75 animate-float-cloud" viewBox="0 0 200 100" fill="none">
-      <path d="M35 80H165C180 80 190 70 190 56C190 43 180 34 167 33C163 17 148 6 130 6C114 6 100 14 93 27C88 24 82 22 75 22C57 22 43 35 41 52C26 53 15 64 15 77C15 79 24 80 35 80Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="4"/>
+    <!-- Awan Kiri Atas -->
+    <svg class="absolute top-4 -left-10 w-48 md:w-64 opacity-85 animate-float-cloud" viewBox="0 0 200 100" fill="none">
+      <path d="M35 80H165C180 80 190 70 190 56C190 43 180 34 167 33C163 17 148 6 130 6C114 6 100 14 93 27C88 24 82 22 75 22C57 22 43 35 41 52C26 53 15 64 15 77C15 79 24 80 35 80Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
     </svg>
-    <svg class="absolute top-24 -right-10 w-48 md:w-64 opacity-70 animate-float-cloud" style="animation-delay: -3.5s;" viewBox="0 0 200 100" fill="none">
-      <path d="M35 80H165C180 80 190 70 190 56C190 43 180 34 167 33C163 17 148 6 130 6C114 6 100 14 93 27C88 24 82 22 75 22C57 22 43 35 41 52C26 53 15 64 15 77C15 79 24 80 35 80Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="4"/>
+    <!-- Awan Kanan Atas -->
+    <svg class="absolute top-20 -right-12 w-52 md:w-72 opacity-80 animate-float-cloud" style="animation-delay: -3.5s;" viewBox="0 0 200 100" fill="none">
+      <path d="M35 80H165C180 80 190 70 190 56C190 43 180 34 167 33C163 17 148 6 130 6C114 6 100 14 93 27C88 24 82 22 75 22C57 22 43 35 41 52C26 53 15 64 15 77C15 79 24 80 35 80Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>
     </svg>
-    <svg class="absolute top-28 left-[10%] w-9 h-9 animate-float-slow opacity-90" viewBox="0 0 40 40">
+    <!-- Awan Bawah Kiri -->
+    <svg class="absolute bottom-10 -left-8 w-44 opacity-65 animate-float-cloud" style="animation-delay: -5s;" viewBox="0 0 200 100" fill="none">
+      <path d="M35 80H165C180 80 190 70 190 56C190 43 180 34 167 33C163 17 148 6 130 6C114 6 100 14 93 27C88 24 82 22 75 22C57 22 43 35 41 52C26 53 15 64 15 77C15 79 24 80 35 80Z" fill="#FEF3C7" stroke="#FBBF24" stroke-width="3.5"/>
+    </svg>
+
+    <!-- Bintang-Bintang Emas & Biru -->
+    <svg class="absolute top-24 left-[6%] w-10 h-10 animate-float-slow opacity-95" viewBox="0 0 40 40">
       <path d="M20 3L24.8 14.2L37 15.5L27.7 23.6L30.4 35.5L20 29.2L9.6 35.5L12.3 23.6L3 15.5L15.2 14.2L20 3Z" fill="#FBBF24" stroke="#0F295C" stroke-width="2.5" stroke-linejoin="round"/>
     </svg>
-    <svg class="absolute top-[48%] right-[3%] w-10 h-10 animate-float-slow opacity-85" style="animation-delay: -2s;" viewBox="0 0 40 40">
+    <svg class="absolute top-[42%] right-[2.5%] w-11 h-11 animate-float-slow opacity-90" style="animation-delay: -2s;" viewBox="0 0 40 40">
       <path d="M20 3L24.8 14.2L37 15.5L27.7 23.6L30.4 35.5L20 29.2L9.6 35.5L12.3 23.6L3 15.5L15.2 14.2L20 3Z" fill="#FEF3C7" stroke="#0F295C" stroke-width="2.5" stroke-linejoin="round"/>
     </svg>
-    <svg class="absolute bottom-24 left-[5%] w-8 h-8 animate-twinkle opacity-85" viewBox="0 0 40 40">
+    <svg class="absolute bottom-24 left-[4%] w-9 h-9 animate-twinkle opacity-90" viewBox="0 0 40 40">
       <path d="M20 4L23.5 16.5L36 20L23.5 23.5L20 36L16.5 23.5L4 20L16.5 16.5L20 4Z" fill="#F59E0B" stroke="#0F295C" stroke-width="2.5" stroke-linejoin="round"/>
     </svg>
-    <div class="absolute top-[65%] left-[2%] w-12 h-12 rounded-full bg-sky-300/40 border-2 border-sky-400/60 animate-float-slow" style="animation-delay: -1.4s;"></div>
-    <div class="absolute bottom-14 right-[8%] w-14 h-14 rounded-full bg-amber-300/40 border-2 border-amber-400/60 animate-float-slow" style="animation-delay: -3s;"></div>
+    <svg class="absolute top-[74%] right-[4%] w-8 h-8 animate-twinkle opacity-85" style="animation-delay: -1.1s;" viewBox="0 0 40 40">
+      <path d="M20 4L23.5 16.5L36 20L23.5 23.5L20 36L16.5 23.5L4 20L16.5 16.5L20 4Z" fill="#38BDF8" stroke="#0F295C" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Gelembung Warna-Warni -->
+    <div class="absolute top-[58%] left-[1.5%] w-14 h-14 rounded-full bg-sky-300/45 border-[2.5px] border-sky-500/60 animate-float-slow" style="animation-delay: -1.4s;"></div>
+    <div class="absolute bottom-14 right-[7%] w-16 h-16 rounded-full bg-amber-300/45 border-[2.5px] border-amber-500/60 animate-float-slow" style="animation-delay: -3s;"></div>
+    <div class="absolute top-[22%] right-[14%] w-7 h-7 rounded-full bg-emerald-300/50 border-2 border-navy/40 animate-float-slow" style="animation-delay: -0.7s;"></div>
   </div>
 
   <!-- === MAIN CONTAINER === -->
   <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6 space-y-5">
 
-    <!-- === BANNER BANTUAN WEB BLUETOOTH (MUNCUL JIKA BROWSER TIDAK MENDUKUNG / NON-HTTPS) === -->
+    <!-- === BANNER BANTUAN WEB BLUETOOTH === -->
     <div id="ble-unsupported-banner" class="hidden play-card bg-gradient-to-r from-[#FEF3C7] via-yellow-50 to-[#FEF3C7] p-4">
       <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div class="text-3xl shrink-0">⚠️</div>
@@ -260,83 +312,134 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- 1. HEADER CERIA BIRU & GOLD                               -->
+    <!-- 1. HEADER FESTIVE BIRU & GOLD + BUNTING DEKORATIF         -->
     <!-- ========================================================= -->
-    <header class="play-card overflow-hidden bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#38BDF8] text-white p-4 sm:p-5">
-      <!-- Kilau Bintang Header -->
-      <svg class="absolute top-2 right-1/3 w-6 h-6 opacity-45 animate-twinkle pointer-events-none" viewBox="0 0 32 32">
-        <path d="M16 2L19 13L30 16L19 19L16 30L13 19L2 16L13 13L16 2Z" fill="#FBBF24"/>
-      </svg>
-      <svg class="absolute bottom-2 left-1/2 w-5 h-5 opacity-35 animate-twinkle pointer-events-none" style="animation-delay: -1.4s;" viewBox="0 0 32 32">
-        <path d="M16 2L19 13L30 16L19 19L16 30L13 19L2 16L13 13L16 2Z" fill="#FFFFFF"/>
-      </svg>
+    <header class="play-card overflow-hidden bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#38BDF8] text-white">
+      <!-- Bunting Bendera Mini Emas-Biru di Tepian Atas Header -->
+      <div class="w-full h-3 flex overflow-hidden border-b-2 border-navy/30 opacity-95" aria-hidden="true">
+        <div class="flex-1 bg-[#FBBF24]"></div>
+        <div class="flex-1 bg-[#FEF3C7]"></div>
+        <div class="flex-1 bg-[#38BDF8]"></div>
+        <div class="flex-1 bg-[#F59E0B]"></div>
+        <div class="flex-1 bg-[#FFFFFF]"></div>
+        <div class="flex-1 bg-[#FBBF24]"></div>
+        <div class="flex-1 bg-[#38BDF8]"></div>
+        <div class="flex-1 bg-[#FEF3C7]"></div>
+        <div class="flex-1 bg-[#F59E0B]"></div>
+        <div class="flex-1 bg-[#FFFFFF]"></div>
+        <div class="flex-1 bg-[#FBBF24]"></div>
+        <div class="flex-1 bg-[#38BDF8]"></div>
+      </div>
 
-      <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-4">
-        <!-- Logo Ikon Tong Sampah Pintar + Judul -->
-        <div class="flex items-center gap-3.5 sm:gap-4 w-full lg:w-auto justify-center lg:justify-start">
-          <div class="relative shrink-0 bg-gradient-to-b from-[#FEF3C7] to-[#FBBF24] p-2 rounded-2xl border-[3px] border-navy shadow-[0_4px_0_#0F295C]">
-            <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none" aria-label="Logo SweepyBin">
-              <!-- Bintang kecil di atas tutup -->
-              <path d="M51 6L53 11L58 13L53 15L51 20L49 15L44 13L49 11L51 6Z" fill="#F59E0B" stroke="#0F295C" stroke-width="2" stroke-linejoin="round"/>
-              <!-- Tutup Tong -->
-              <path d="M24 18V14C24 12 25.5 11 27.5 11H36.5C38.5 11 40 12 40 14V18" stroke="#0F295C" stroke-width="3.5" stroke-linecap="round"/>
-              <rect x="13" y="18" width="38" height="8" rx="4" fill="#38BDF8" stroke="#0F295C" stroke-width="3.2"/>
-              <!-- Badan Tong -->
-              <path d="M17 26H47L44 52C43.7 54.5 41.8 56 39.3 56H24.7C22.2 56 20.3 54.5 20 52L17 26Z" fill="#FFFFFF" stroke="#0F295C" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Wajah ceria mini -->
-              <circle cx="26.5" cy="39" r="2.6" fill="#0F295C"/>
-              <circle cx="37.5" cy="39" r="2.6" fill="#0F295C"/>
-              <path d="M27.5 45.5Q32 50 36.5 45.5" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="text-left">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white drop-shadow-[0_2px_0_#0F295C]">
-                SweepyBin<span class="text-[#FBBF24]">!</span>
-              </h1>
-              <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-display font-bold bg-[#FEF3C7] text-navy border-2 border-navy rounded-full shadow-[0_2px_0_#0F295C]">
-                ✨ micro:bit BLE
-              </span>
+      <div class="relative p-4 sm:p-5">
+        <!-- Kilau Bintang Header -->
+        <svg class="absolute top-3 right-1/3 w-6 h-6 opacity-50 animate-twinkle pointer-events-none" viewBox="0 0 32 32">
+          <path d="M16 2L19 13L30 16L19 19L16 30L13 19L2 16L13 13L16 2Z" fill="#FBBF24"/>
+        </svg>
+        <svg class="absolute bottom-2 left-[46%] w-5 h-5 opacity-40 animate-twinkle pointer-events-none" style="animation-delay: -1.4s;" viewBox="0 0 32 32">
+          <path d="M16 2L19 13L30 16L19 19L16 30L13 19L2 16L13 13L16 2Z" fill="#FFFFFF"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <!-- Logo Maskot Tong Sampah + Judul -->
+          <div class="flex items-center gap-3.5 sm:gap-4 w-full lg:w-auto justify-center lg:justify-start">
+            <div class="relative shrink-0 bg-gradient-to-b from-[#FEF3C7] to-[#FBBF24] p-2 rounded-2xl border-[3px] border-navy shadow-[0_4px_0_#0F295C] animate-ribbon">
+              <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none" aria-label="Logo SweepyBin">
+                <path d="M51 6L53 11L58 13L53 15L51 20L49 15L44 13L49 11L51 6Z" fill="#F59E0B" stroke="#0F295C" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M24 18V14C24 12 25.5 11 27.5 11H36.5C38.5 11 40 12 40 14V18" stroke="#0F295C" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="13" y="18" width="38" height="8" rx="4" fill="#38BDF8" stroke="#0F295C" stroke-width="3.2"/>
+                <path d="M17 26H47L44 52C43.7 54.5 41.8 56 39.3 56H24.7C22.2 56 20.3 54.5 20 52L17 26Z" fill="#FFFFFF" stroke="#0F295C" stroke-width="3.2" stroke-linejoin="round"/>
+                <circle cx="26.5" cy="39" r="2.6" fill="#0F295C"/>
+                <circle cx="37.5" cy="39" r="2.6" fill="#0F295C"/>
+                <circle cx="22.5" cy="43" r="2" fill="#FDA4AF" opacity="0.8"/>
+                <circle cx="41.5" cy="43" r="2" fill="#FDA4AF" opacity="0.8"/>
+                <path d="M27.5 45.5Q32 50 36.5 45.5" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
             </div>
-            <p class="text-sky-100 text-xs sm:text-sm font-bold mt-0.5">
-              Dashboard Tempat Sampah Pintar · Sensor IR P5 &amp; Servo P2
-            </p>
+            <div class="text-left">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white drop-shadow-[0_2.5px_0_#0F295C]">
+                  SweepyBin<span class="text-[#FBBF24]">!</span>
+                </h1>
+                <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-display font-bold bg-[#FEF3C7] text-navy border-2 border-navy rounded-full shadow-[0_2px_0_#0F295C]">
+                  ✨ Smart Eco-Bin
+                </span>
+              </div>
+              <p class="text-sky-100 text-xs sm:text-sm font-bold mt-0.5">
+                Dashboard Tempat Sampah Pintar · Sensor IR P5 &amp; Servo P2
+              </p>
+            </div>
           </div>
-        </div>
 
-        <!-- Kontrol Koneksi Bluetooth & Simulasi -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 w-full lg:w-auto">
-          <!-- Badge Status Bluetooth -->
-          <div id="ble-status-pill" class="play-pill bg-white text-navy px-3.5 py-2 flex items-center gap-2 text-xs sm:text-sm font-display font-bold">
-            <span id="ble-status-dot" class="w-3 h-3 rounded-full bg-skyPop border-2 border-navy animate-pulse"></span>
-            <span id="ble-status-text">Mode Simulasi</span>
+          <!-- Kontrol Koneksi Bluetooth, Suara & Simulasi -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 w-full lg:w-auto">
+            <!-- Badge Status -->
+            <div id="ble-status-pill" class="play-pill bg-white text-navy px-3 py-2 flex items-center gap-2 text-xs sm:text-sm font-display font-bold">
+              <span id="ble-status-dot" class="w-3 h-3 rounded-full bg-skyPop border-2 border-navy animate-pulse"></span>
+              <span id="ble-status-text">Mode Simulasi</span>
+            </div>
+
+            <!-- Tombol Hubungkan Bluetooth -->
+            <button id="btn-ble-connect" class="play-btn bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] text-navy font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
+              </svg>
+              <span id="btn-ble-label">Hubungkan Micro:bit</span>
+            </button>
+
+            <!-- Scan Semua (Fallback) -->
+            <button id="btn-ble-scan-all" title="Cari semua perangkat BLE jika micro:bit tidak muncul" class="play-btn bg-white hover:bg-skySoft text-navy font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1">
+              <span>🔍</span>
+              <span>Scan</span>
+            </button>
+
+            <!-- Toggle Simulasi -->
+            <button id="btn-sim-toggle" class="play-btn bg-mint text-white font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+              <span>🧪</span>
+              <span id="sim-label">Simulasi: ON</span>
+            </button>
+
+            <!-- Toggle Suara Ceria -->
+            <button id="btn-sound-toggle" title="Aktifkan/Matikan Efek Suara" class="play-btn bg-white text-navy font-bold px-2.5 py-2 text-xs sm:text-sm">
+              🔊
+            </button>
           </div>
-
-          <!-- Tombol Hubungkan Bluetooth -->
-          <button id="btn-ble-connect" class="play-btn bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] text-navy font-bold px-4 py-2 text-sm flex items-center gap-2">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
-            </svg>
-            <span id="btn-ble-label">Hubungkan Micro:bit</span>
-          </button>
-
-          <!-- Tombol Kecil Scan Semua (Fallback Filter) -->
-          <button id="btn-ble-scan-all" title="Cari semua perangkat BLE jika micro:bit tidak muncul" class="play-btn bg-white hover:bg-skySoft text-navy font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
-            <span>🔍</span>
-            <span>Scan Semua</span>
-          </button>
-
-          <!-- Toggle Mode Simulasi (Default ON) -->
-          <button id="btn-sim-toggle" class="play-btn bg-mint text-white font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5">
-            <span>🧪</span>
-            <span id="sim-label">Simulasi: ON</span>
-          </button>
         </div>
       </div>
     </header>
 
     <!-- ========================================================= -->
-    <!-- 2. BANNER STATUS PENUH (MUNCUL SAAT SAMPAH = 10/10)       -->
+    <!-- 2. PITA PENCAPAIAN ECO-HERO (BIKIN UI MAKIN RAMAI!)       -->
+    <!-- ========================================================= -->
+    <section class="play-card bg-gradient-to-r from-[#FEF3C7] via-white to-[#E0F2FE] px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-b from-[#38BDF8] to-[#2563EB] text-white border-[2.5px] border-navy text-xl shadow-[0_3px_0_#0F295C] shrink-0">
+          🏆
+        </span>
+        <div>
+          <p class="font-display font-bold text-sm sm:text-base text-navy leading-tight">
+            Misi Pahlawan Kebersihan!
+            <span id="eco-rank-badge" class="ml-1 inline-block px-2 py-0.5 text-[11px] rounded-full bg-goldBright text-navy border-2 border-navy">
+              Pemula Bersih
+            </span>
+          </p>
+          <p id="eco-progress-text" class="text-xs font-bold text-navy/70">
+            Kumpulkan sampah masuk untuk menyalakan 5 bintang emas hari ini!
+          </p>
+        </div>
+      </div>
+      <!-- 5 Bintang Emas Pencapaian -->
+      <div id="eco-stars-container" class="flex items-center gap-1.5 shrink-0" aria-label="Bintang pencapaian kebersihan">
+        <span class="text-2xl opacity-30 transition-all duration-300" title="Target 2 sampah">⭐</span>
+        <span class="text-2xl opacity-30 transition-all duration-300" title="Target 5 sampah">⭐</span>
+        <span class="text-2xl opacity-30 transition-all duration-300" title="Target 10 sampah">⭐</span>
+        <span class="text-2xl opacity-30 transition-all duration-300" title="Target 15 sampah">⭐</span>
+        <span class="text-2xl opacity-30 transition-all duration-300" title="Target 20 sampah">⭐</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. BANNER STATUS PENUH (MUNCUL SAAT SAMPAH = 10/10)       -->
     <!-- ========================================================= -->
     <div id="full-status-banner" class="hidden play-card bg-gradient-to-r from-[#EF4444] via-[#F97316] to-[#EF4444] text-white p-4 sm:p-5 animate-alert-bounce">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -347,7 +450,7 @@
               TONG SAMPAH PENUH (10/10)!
             </p>
             <p class="text-xs sm:text-sm font-bold text-amber-50">
-              Tutup otomatis terkunci. Kosongkan tong lalu klik <b>Reset Tong</b> agar bisa digunakan kembali.
+              Servo P2 otomatis terkunci. Kosongkan tong lalu klik <b>Reset Tong</b> agar bisa digunakan kembali.
             </p>
           </div>
         </div>
@@ -358,45 +461,58 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- 3. GRID UTAMA 2 KOLOM (KIRI: VISUAL TONG, KANAN: GRAFIK)  -->
+    <!-- 4. GRID UTAMA 2 KOLOM (KIRI: VISUAL TONG, KANAN: GRAFIK)  -->
     <!-- ========================================================= -->
     <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- ======================================================= -->
       <!-- KOLOM KIRI: VISUAL TONG SAMPAH INTERAKTIF & KONTROL     -->
       <!-- ======================================================= -->
-      <section class="lg:col-span-6 play-card p-5 sm:p-6 bg-gradient-to-b from-[#FEF3C7]/45 via-white to-[#E0F2FE]/70 flex flex-col justify-between">
-        <!-- Ribbon Header Kolom Kiri -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <section class="lg:col-span-6 play-card p-5 sm:p-6 bg-gradient-to-b from-[#FEF3C7]/60 via-white to-[#E0F2FE]/80 flex flex-col justify-between overflow-hidden">
+        <!-- Sudut Dekoratif Emas -->
+        <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-goldBright/20 border-2 border-gold/30 pointer-events-none"></div>
+
+        <!-- Header Kolom Kiri -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 relative z-10">
           <div class="flex items-center gap-2.5">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] border-[2.5px] border-navy text-xl shadow-[0_3px_0_#0F295C]">🗑️</span>
             <div>
               <h2 class="font-display font-bold text-xl text-navy leading-tight">Visual Tong Sampah</h2>
-              <p class="text-xs font-bold text-navy/65">Naik +10% tiap buka (IR P5 / Tombol)</p>
+              <p class="text-xs font-bold text-navy/65">Naik +10% setiap sampah masuk</p>
             </div>
           </div>
           <span id="bin-lid-pill" class="play-pill px-3 py-1 text-xs sm:text-sm font-display font-bold bg-emerald-100 text-emerald-800">
-            Servo P2: 0° Tertutup
+            📁 Servo P2: 0° Tertutup
           </span>
         </div>
 
-        <!-- SVG TONG SAMPAH BESAR & DETAIL -->
+        <!-- Gelembung Bicara Maskot Tong Sampah -->
+        <div class="relative z-10 mx-auto mb-1 max-w-sm w-full">
+          <div class="bg-white border-[2.5px] border-navy rounded-2xl px-4 py-2 text-center shadow-[0_3px_0_#0F295C] relative">
+            <p id="bin-speech-text" class="text-xs sm:text-sm font-extrabold text-navy">
+              Aku masih kosong nih! Yuk buang sampah~ ✨
+            </p>
+            <div class="w-3.5 h-3.5 bg-white border-r-[2.5px] border-b-[2.5px] border-navy rotate-45 absolute left-1/2 -translate-x-1/2 -bottom-2"></div>
+          </div>
+        </div>
+
+        <!-- SVG TONG SAMPAH BESAR & RESPONSIF -->
         <div id="bin-svg-container" class="relative my-1 flex items-center justify-center w-full">
           <svg class="w-64 h-72 sm:w-72 sm:h-80 overflow-visible" viewBox="0 0 260 285" fill="none" aria-label="Ilustrasi Tong Sampah Interaktif">
             <defs>
-              <!-- Clip path isi dalam tong -->
+              <!-- Clip path bagian dalam badan tong (y=110 atas sampai y=258 bawah = 148px) -->
               <clipPath id="bin-inner-clip">
                 <path d="M72 110 L188 110 L177 248 Q176 258 166 258 L94 258 Q84 258 83 248 Z"/>
               </clipPath>
 
-              <!-- Gradasi isi biru-emas dinamis -->
-              <linearGradient id="binFillGrad" x1="130" y1="110" x2="130" y2="260" gradientUnits="userSpaceOnUse">
+              <!-- Gradasi isi dinamis biru -> emas -> merah -->
+              <linearGradient id="binFillGrad" x1="130" y1="110" x2="130" y2="262" gradientUnits="userSpaceOnUse">
                 <stop id="fill-stop-top" offset="0%" stop-color="#38BDF8"/>
                 <stop id="fill-stop-mid" offset="55%" stop-color="#2563EB"/>
                 <stop id="fill-stop-bot" offset="100%" stop-color="#1E40AF"/>
               </linearGradient>
 
-              <!-- Gradasi tutup emas hangat -->
+              <!-- Gradasi tutup emas ceria -->
               <linearGradient id="binLidGrad" x1="56" y1="74" x2="204" y2="106" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#FEF3C7"/>
                 <stop offset="0.45" stop-color="#FBBF24"/>
@@ -405,46 +521,53 @@
             </defs>
 
             <!-- Bayangan Lantai -->
-            <ellipse cx="130" cy="268" rx="76" ry="11" fill="#BAE6FD" opacity="0.8"/>
+            <ellipse cx="130" cy="268" rx="78" ry="11" fill="#93C5FD" opacity="0.75"/>
 
-            <!-- Sparkles Emas & Biru di Samping Tong -->
-            <path d="M30 132L33 141L42 144L33 147L30 156L27 147L18 144L27 141L30 132Z" fill="#FBBF24" stroke="#0F295C" stroke-width="2" class="animate-twinkle"/>
-            <path d="M230 116L232.5 123L239.5 125.5L232.5 128L230 135L227.5 128L220.5 125.5L227.5 123L230 116Z" fill="#38BDF8" stroke="#0F295C" stroke-width="2" class="animate-twinkle" style="animation-delay: -1.3s;"/>
-            <circle cx="38" cy="212" r="5" fill="#FEF3C7" stroke="#0F295C" stroke-width="2" class="animate-float-slow"/>
+            <!-- Hiasan Sparkles & Bintang di Kanan-Kiri Tong -->
+            <path d="M28 132L31 141L40 144L31 147L28 156L25 147L16 144L25 141L28 132Z" fill="#FBBF24" stroke="#0F295C" stroke-width="2" class="animate-twinkle"/>
+            <path d="M234 112L236.5 119L243.5 121.5L236.5 124L234 131L231.5 124L224.5 121.5L231.5 119L234 112Z" fill="#38BDF8" stroke="#0F295C" stroke-width="2" class="animate-twinkle" style="animation-delay: -1.3s;"/>
+            <circle cx="36" cy="212" r="5.5" fill="#FEF3C7" stroke="#0F295C" stroke-width="2" class="animate-float-slow"/>
+            <circle cx="226" cy="222" r="4.5" fill="#FBBF24" stroke="#0F295C" stroke-width="2" class="animate-float-slow" style="animation-delay: -2s;"/>
 
             <!-- Garis Skala 0 - 10 di Sisi Kanan -->
-            <g font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#0F295C" opacity="0.75">
-              <line x1="196" y1="114" x2="208" y2="114" stroke="#0F295C" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="212" y="118">10</text>
-              <line x1="194" y1="149" x2="202" y2="149" stroke="#0F295C" stroke-width="2" stroke-linecap="round"/>
-              <line x1="192" y1="184" x2="204" y2="184" stroke="#0F295C" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="208" y="188">5</text>
-              <line x1="189" y1="219" x2="197" y2="219" stroke="#0F295C" stroke-width="2" stroke-linecap="round"/>
-              <line x1="186" y1="254" x2="198" y2="254" stroke="#0F295C" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="202" y="258">0</text>
+            <g font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#0F295C" opacity="0.82">
+              <line x1="196" y1="110" x2="208" y2="110" stroke="#EF4444" stroke-width="2.8" stroke-linecap="round"/>
+              <text x="212" y="114" fill="#EF4444">10</text>
+              <line x1="194" y1="147" x2="202" y2="147" stroke="#0F295C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="192" y1="184" x2="204" y2="184" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="208" y="188" fill="#1E40AF">5</text>
+              <line x1="189" y1="221" x2="197" y2="221" stroke="#0F295C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="186" y1="256" x2="198" y2="256" stroke="#0F295C" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="202" y="260">0</text>
             </g>
 
             <!-- Badan Belakang Tong (Kosong) -->
             <path d="M68 106 L192 106 L180 250 Q179 262 167 262 L93 262 Q81 262 80 250 Z" fill="#F8FAFC" stroke="#0F295C" stroke-width="4.5" stroke-linejoin="round"/>
 
             <!-- Garis Siluet Dalam -->
-            <g opacity="0.32">
-              <line x1="100" y1="126" x2="104" y2="244" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
-              <line x1="130" y1="126" x2="130" y2="244" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
-              <line x1="160" y1="126" x2="156" y2="244" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+            <g opacity="0.28">
+              <line x1="100" y1="124" x2="104" y2="246" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+              <line x1="130" y1="124" x2="130" y2="246" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+              <line x1="160" y1="124" x2="156" y2="246" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
             </g>
 
-            <!-- Isi Gelombang Biru-Emas Bertahap 0% - 100% -->
+            <!-- ISI GELOMBANG WARNA BERTAHAP 0% - 100% -->
             <g clip-path="url(#bin-inner-clip)">
-              <g id="bin-fill-group" style="transform: translateY(155px);">
+              <g id="bin-fill-group" transform="translate(0, 160)" style="transform: translateY(160px);">
+                <!-- Dasar Solid (Anti celah kosong saat naik) -->
+                <rect x="40" y="118" width="360" height="175" fill="url(#binFillGrad)"/>
                 <!-- Gelombang Emas Belakang -->
-                <path class="wave-b" d="M40 115 Q75 104 110 115 T180 115 T250 115 T320 115 T390 115 V280 H40 Z" fill="#FBBF24" opacity="0.65"/>
+                <path class="wave-b" d="M40 113 Q75 104 110 113 T180 113 T250 113 T320 113 T390 113 V145 H40 Z" fill="#FBBF24" opacity="0.82"/>
                 <!-- Gelombang Utama -->
-                <path class="wave-a" d="M40 118 Q75 129 110 118 T180 118 T250 118 T320 118 T390 118 V280 H40 Z" fill="url(#binFillGrad)"/>
-                <!-- Gelembung & Kilau Naik -->
-                <circle class="bubble-1" cx="98" cy="202" r="5" fill="#FFFFFF" opacity="0.75"/>
-                <circle class="bubble-2" cx="154" cy="218" r="4.2" fill="#FEF3C7" opacity="0.85"/>
-                <circle class="bubble-3" cx="126" cy="186" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+                <path class="wave-a" d="M40 117 Q75 125 110 117 T180 117 T250 117 T320 117 T390 117 V290 H40 Z" fill="url(#binFillGrad)"/>
+                <!-- Garis Kilau Permukaan -->
+                <path class="wave-a" d="M40 117 Q75 125 110 117 T180 117 T250 117 T320 117 T390 117" fill="none" stroke="#FEF3C7" stroke-width="3" opacity="0.85"/>
+                <!-- Gelembung & Bintang Mini Mengambang di Dalam Isi -->
+                <circle class="bubble-1" cx="98" cy="175" r="5" fill="#FFFFFF" opacity="0.8"/>
+                <circle class="bubble-2" cx="154" cy="195" r="4.5" fill="#FEF3C7" opacity="0.9"/>
+                <circle class="bubble-3" cx="126" cy="160" r="3.8" fill="#FFFFFF" opacity="0.85"/>
+                <circle cx="110" cy="215" r="4" fill="#FBBF24" opacity="0.7"/>
+                <circle cx="148" cy="230" r="3.5" fill="#FEF3C7" opacity="0.75"/>
               </g>
             </g>
 
@@ -454,36 +577,35 @@
 
             <!-- Wajah Ekspresif Dinamis di Badan Tong -->
             <g>
-              <rect x="92" y="156" width="76" height="52" rx="18" fill="#FFFFFF" fill-opacity="0.93" stroke="#0F295C" stroke-width="3"/>
+              <rect x="92" y="156" width="76" height="52" rx="18" fill="#FFFFFF" fill-opacity="0.94" stroke="#0F295C" stroke-width="3"/>
 
-              <!-- Wajah 0: Santai / Senyum (0/10) -->
+              <!-- Wajah 0-3: Santai & Ramah -->
               <g id="bin-face-idle">
                 <path d="M108 177 Q114 171 120 177" stroke="#0F295C" stroke-width="3.2" stroke-linecap="round" fill="none"/>
                 <path d="M140 177 Q146 171 152 177" stroke="#0F295C" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                <circle cx="104" cy="184" r="3" fill="#FDA4AF" opacity="0.7"/>
-                <circle cx="156" cy="184" r="3" fill="#FDA4AF" opacity="0.7"/>
-                <path d="M122 190 Q130 196 138 190" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <circle cx="104" cy="184" r="3.2" fill="#FDA4AF" opacity="0.75"/>
+                <circle cx="156" cy="184" r="3.2" fill="#FDA4AF" opacity="0.75"/>
+                <path d="M122 190 Q130 197 138 190" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" fill="none"/>
               </g>
 
-              <!-- Wajah 1-6: Ceria -->
+              <!-- Wajah 4-6: Ceria Semangat -->
               <g id="bin-face-happy" class="hidden">
                 <circle cx="114" cy="176" r="4.8" fill="#0F295C"/>
-                <circle cx="115.6" cy="174.4" r="1.6" fill="#FFFFFF"/>
+                <circle cx="115.6" cy="174.4" r="1.7" fill="#FFFFFF"/>
                 <circle cx="146" cy="176" r="4.8" fill="#0F295C"/>
-                <circle cx="147.6" cy="174.4" r="1.6" fill="#FFFFFF"/>
-                <circle cx="104" cy="185" r="3.2" fill="#FDA4AF" opacity="0.85"/>
-                <circle cx="156" cy="185" r="3.2" fill="#FDA4AF" opacity="0.85"/>
+                <circle cx="147.6" cy="174.4" r="1.7" fill="#FFFFFF"/>
+                <circle cx="104" cy="185" r="3.4" fill="#FDA4AF" opacity="0.85"/>
+                <circle cx="156" cy="185" r="3.4" fill="#FDA4AF" opacity="0.85"/>
                 <path d="M119 188 Q130 199 141 188" stroke="#0F295C" stroke-width="3.2" stroke-linecap="round" fill="none"/>
               </g>
 
-              <!-- Wajah 7-9: Hampir Penuh / Berkeringat -->
+              <!-- Wajah 7-9: Hampir Penuh -->
               <g id="bin-face-almost" class="hidden">
                 <circle cx="114" cy="176" r="5.5" fill="#FEF3C7" stroke="#0F295C" stroke-width="2.5"/>
                 <circle cx="114" cy="176" r="2.2" fill="#0F295C"/>
                 <circle cx="146" cy="176" r="5.5" fill="#FEF3C7" stroke="#0F295C" stroke-width="2.5"/>
                 <circle cx="146" cy="176" r="2.2" fill="#0F295C"/>
                 <ellipse cx="130" cy="193" rx="5.5" ry="7" fill="#F59E0B" stroke="#0F295C" stroke-width="2.5"/>
-                <!-- Tetes Keringat -->
                 <path d="M161 163 Q166 171 161 175 Q156 171 161 163Z" fill="#38BDF8" stroke="#0F295C" stroke-width="1.8"/>
               </g>
 
@@ -514,22 +636,22 @@
           </svg>
         </div>
 
-        <!-- Angka Kapasitas Besar + Persentase -->
-        <div class="text-center my-2">
+        <!-- Angka Kapasitas Besar + Persentase + Bar Progress Halus -->
+        <div class="text-center my-2 space-y-2.5">
           <div class="inline-flex items-baseline gap-2 bg-white border-[2.5px] border-navy rounded-2xl px-5 py-2 shadow-[0_4px_0_#0F295C]">
-            <span id="bin-big-count" class="font-display font-bold text-3xl sm:text-4xl text-brightBlue">0 / 10</span>
+            <span id="bin-big-count" class="font-display font-bold text-3xl sm:text-4xl text-brightBlue inline-block">0 / 10</span>
             <span class="font-display font-bold text-base sm:text-lg text-navy">Sampah</span>
-            <span id="bin-big-percent" class="ml-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-display font-bold bg-skySoft text-royal border-2 border-navy">
+            <span id="bin-big-percent" class="ml-1 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-display font-bold bg-skySoft text-royal border-2 border-navy inline-block">
               0%
             </span>
           </div>
+
+          <!-- Bar Indikator 10 Segmen Bernomor -->
+          <div id="bin-dots-bar" class="w-full grid grid-cols-10 gap-1.5" aria-label="Progres 10 langkah kapasitas tong"></div>
         </div>
 
-        <!-- Bar Titik 1-10 -->
-        <div id="bin-dots-bar" class="w-full grid grid-cols-10 gap-1.5 my-3" aria-label="Progres 10 langkah kapasitas tong"></div>
-
-        <!-- Panel Kontrol Servo P2 (Buka +1 & Tutup 0°) -->
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <!-- Panel Kontrol Servo P2 -->
+        <div class="grid grid-cols-2 gap-2.5 mt-3 mb-2.5">
           <button id="btn-lid-open" class="play-btn bg-gradient-to-b from-[#34D399] to-[#10B981] text-white font-bold py-3 px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5">
             <span>📂</span>
             <span>Buka Tutup (+1)</span>
@@ -540,42 +662,66 @@
           </button>
         </div>
 
-        <!-- Tombol Utama Emas Besar: Reset Tong -->
+        <!-- Tombol Utama Emas: Reset Tong -->
         <button id="btn-reset-bin" class="w-full play-btn py-3.5 px-4 bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] text-navy font-bold text-base sm:text-lg flex items-center justify-center gap-2">
           <span class="text-xl">♻️</span>
           <span>Sudah Dibuang / Reset Tong</span>
         </button>
 
-        <!-- Tombol Simulasi Sensor IR P5 (Tampil saat Mode Simulasi ON) -->
-        <div id="sim-action-box" class="mt-3.5 pt-3.5 border-t-2 border-dashed border-navy/25">
-          <button id="btn-sim-ir" class="w-full play-btn bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#2563EB] text-white font-bold py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+        <!-- Kotak Simulasi Sensor IR P5 -->
+        <div id="sim-action-box" class="mt-3.5 pt-3.5 border-t-2 border-dashed border-navy/25 space-y-2">
+          <button id="btn-sim-ir" class="w-full play-btn bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#38BDF8] text-white font-bold py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
             <span class="text-lg">👋</span>
             <span>Simulasi Sensor IR P5 (+1 Sampah)</span>
           </button>
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-navy/65 px-1">
+            <span>✨ Mode Simulasi aktif untuk tes langsung</span>
+            <button id="btn-sim-fill-full" type="button" class="underline text-royal hover:text-gold font-display cursor-pointer">
+              ⚡ Tes Cepat Penuh (10/10)
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- ======================================================= -->
-      <!-- KOLOM KANAN: STATISTIK, GRAFIK BATANG & RIWAYAT         -->
+      <!-- KOLOM KANAN: 4 KARTU STATISTIK, GRAFIK & RIWAYAT        -->
       <!-- ======================================================= -->
       <section class="lg:col-span-6 flex flex-col gap-5">
 
-        <!-- 3 Kartu Ringkasan Kecil -->
-        <div class="grid grid-cols-3 gap-3">
-          <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-[#E0F2FE] text-center">
-            <span class="text-xl sm:text-2xl block mb-1">🗑️</span>
-            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Isi Tong</p>
-            <p id="stat-current" class="font-display font-bold text-xl sm:text-2xl text-royal mt-0.5">0/10</p>
+        <!-- 4 Kartu Ringkasan Ceria (2x2 di HP, 4 kolom di tablet/desktop) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Kartu 1: Isi Tong -->
+          <div class="play-card p-3 bg-gradient-to-b from-white to-[#E0F2FE] text-center flex flex-col justify-between">
+            <span class="text-2xl block">🗑️</span>
+            <p class="text-[11px] font-extrabold text-navy/70 mt-1">Isi Tong</p>
+            <p id="stat-current" class="font-display font-bold text-xl sm:text-2xl text-royal inline-block">0/10</p>
+            <div class="w-full h-2 bg-white border border-navy/40 rounded-full overflow-hidden mt-1.5">
+              <div id="stat-current-bar" class="h-full bg-brightBlue transition-all duration-500" style="width: 0%;"></div>
+            </div>
           </div>
-          <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-emerald-50 text-center">
-            <span class="text-xl sm:text-2xl block mb-1">📊</span>
-            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Kapasitas</p>
-            <p id="stat-capacity" class="font-display font-bold text-xl sm:text-2xl text-mint mt-0.5">0%</p>
+
+          <!-- Kartu 2: Kapasitas -->
+          <div class="play-card p-3 bg-gradient-to-b from-white to-emerald-50 text-center flex flex-col justify-between">
+            <span class="text-2xl block">📊</span>
+            <p class="text-[11px] font-extrabold text-navy/70 mt-1">Kapasitas</p>
+            <p id="stat-capacity" class="font-display font-bold text-xl sm:text-2xl text-mint inline-block">0%</p>
+            <p id="stat-remaining" class="text-[10px] font-extrabold text-navy/60 mt-1">Sisa 10 slot</p>
           </div>
-          <div class="play-card p-3 sm:p-4 bg-gradient-to-b from-white to-[#FEF3C7] text-center">
-            <span class="text-xl sm:text-2xl block mb-1">⭐</span>
-            <p class="text-[11px] sm:text-xs font-extrabold text-navy/70 leading-tight">Total Hari Ini</p>
-            <p id="stat-today" class="font-display font-bold text-xl sm:text-2xl text-gold mt-0.5">0</p>
+
+          <!-- Kartu 3: Total Hari Ini -->
+          <div class="play-card p-3 bg-gradient-to-b from-white to-[#FEF3C7] text-center flex flex-col justify-between">
+            <span class="text-2xl block">⭐</span>
+            <p class="text-[11px] font-extrabold text-navy/70 mt-1">Total Hari Ini</p>
+            <p id="stat-today" class="font-display font-bold text-xl sm:text-2xl text-gold inline-block">0</p>
+            <p class="text-[10px] font-extrabold text-navy/60 mt-1">Akumulasi</p>
+          </div>
+
+          <!-- Kartu 4: Status Tong -->
+          <div id="stat-status-card" class="play-card p-3 bg-gradient-to-b from-white to-sky-100 text-center flex flex-col justify-between">
+            <span id="stat-status-icon" class="text-2xl block">✨</span>
+            <p class="text-[11px] font-extrabold text-navy/70 mt-1">Kondisi</p>
+            <p id="stat-status-text" class="font-display font-bold text-base sm:text-lg text-royal leading-tight">Kosong</p>
+            <p id="stat-reset-count" class="text-[10px] font-extrabold text-navy/60 mt-1">0x dikosongkan</p>
           </div>
         </div>
 
@@ -583,7 +729,7 @@
         <div class="play-card p-4 sm:p-5 bg-white flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2.5">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brightBlue text-white border-2 border-navy text-lg shadow-[0_3px_0_#0F295C]">📊</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-b from-[#38BDF8] to-[#2563EB] text-white border-2 border-navy text-lg shadow-[0_3px_0_#0F295C]">📊</span>
               <div>
                 <h2 class="font-display font-bold text-lg text-navy leading-tight">Grafik Tong Sampah</h2>
                 <p class="text-xs font-bold text-navy/65">Arahkan kursor ke batang untuk detail</p>
@@ -600,36 +746,36 @@
             <canvas id="trash-chart-canvas" class="w-full h-full block cursor-crosshair"></canvas>
 
             <!-- Tooltip Hover -->
-            <div id="chart-tooltip" class="hidden absolute z-20 pointer-events-none px-3 py-1.5 rounded-xl bg-navy text-white border-2 border-goldBright shadow-lg text-xs font-bold whitespace-nowrap">
-            </div>
+            <div id="chart-tooltip" class="hidden absolute z-20 pointer-events-none px-3 py-1.5 rounded-xl bg-navy text-white border-2 border-goldBright shadow-lg text-xs font-bold whitespace-nowrap"></div>
 
             <!-- Empty State -->
             <div id="chart-empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none">
-              <span class="text-4xl mb-1 opacity-80">📈</span>
+              <span class="text-4xl mb-1 opacity-85">📈</span>
               <p class="font-display font-bold text-navy/75 text-base">Belum ada data grafik</p>
               <p class="text-xs font-bold text-navy/55 max-w-xs mt-0.5">
-                Klik <b>Simulasi Sensor IR</b> atau masukkan sampah ke tong untuk melihat grafik naik secara real-time!
+                Klik <b>Buka Tutup (+1)</b> atau <b>Simulasi Sensor IR P5</b> untuk melihat grafik naik secara real-time!
               </p>
             </div>
           </div>
 
           <!-- Legenda -->
-          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-navy/70 px-1">
-            <div class="flex items-center gap-3">
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-navy/75 px-1">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-brightBlue border border-navy inline-block"></span> 1–6</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-goldBright border border-navy inline-block"></span> 7–9</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-coral border border-navy inline-block"></span> 10 (Penuh)</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-mint border border-navy inline-block"></span> Reset</span>
             </div>
-            <span id="chart-count-label">0 data</span>
+            <span id="chart-count-label" class="px-2 py-0.5 rounded-full bg-skySoft text-royal border border-navy/25">0 data</span>
           </div>
         </div>
 
         <!-- Daftar Riwayat Aktivitas Terbaru -->
-        <div class="play-card p-4 sm:p-5 bg-gradient-to-b from-white to-[#E0F2FE]/45 flex-1 flex flex-col">
+        <div class="play-card p-4 sm:p-5 bg-gradient-to-b from-white to-[#E0F2FE]/55 flex-1 flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <h3 class="font-display font-bold text-base sm:text-lg text-navy flex items-center gap-2">
-              <span>📝</span> Riwayat Aktivitas
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#FEF3C7] border-2 border-navy text-base shadow-[0_2px_0_#0F295C]">📝</span>
+              Riwayat Aktivitas
             </h3>
             <div class="flex items-center gap-2">
               <span id="history-badge" class="play-pill px-2.5 py-0.5 text-xs font-display font-bold bg-[#FEF3C7] text-navy">
@@ -641,7 +787,7 @@
             </div>
           </div>
           <ul id="activity-list" class="nice-scroll flex-1 max-h-44 overflow-y-auto space-y-2 pr-1 text-xs sm:text-sm font-bold">
-            <li id="activity-empty" class="text-center py-6 text-navy/55 font-semibold">
+            <li class="text-center py-6 text-navy/55 font-semibold">
               Belum ada aktivitas tercatat.
             </li>
           </ul>
@@ -650,7 +796,7 @@
     </main>
 
     <!-- ========================================================= -->
-    <!-- 4. PANEL MONITOR BLUETOOTH UART (ACCORDION COLLAPSIBLE)   -->
+    <!-- 5. PANEL MONITOR BLUETOOTH UART (ACCORDION COLLAPSIBLE)   -->
     <!-- ========================================================= -->
     <section class="play-card overflow-hidden bg-white">
       <button id="btn-toggle-log" type="button" aria-expanded="false" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-skySoft/60 transition-colors text-left">
@@ -675,22 +821,32 @@
           </button>
         </div>
         <div id="log-output" class="log-scroll h-44 overflow-y-auto rounded-xl bg-[#091A3B] border border-sky-400/25 p-3 font-mono text-xs space-y-1">
-          <div class="text-sky-300/80">[SYS] SweepyBin! siap. Mode Simulasi aktif — klik Hubungkan Bluetooth untuk sambung ke micro:bit.</div>
+          <div class="text-sky-300/80">[SYS] SweepyBin! siap. Mode Simulasi aktif — klik Hubungkan Micro:bit untuk sambung via Bluetooth.</div>
         </div>
       </div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- 6. FOOTER RINGKASAN PIN HARDWARE MICRO:BIT                -->
+    <!-- ========================================================= -->
+    <footer class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-navy/80 pt-1">
+      <span class="play-pill bg-white px-3 py-1">⚙️ Servo Tutup: <b class="text-royal">Pin P2 (0° / 90°)</b></span>
+      <span class="play-pill bg-white px-3 py-1">👋 Sensor IR: <b class="text-royal">Pin P5</b></span>
+      <span class="play-pill bg-[#FEF3C7] px-3 py-1">🔒 Batas Penuh: <b class="text-coral">10 Sampah</b></span>
+      <span class="play-pill bg-skySoft px-3 py-1">📡 Protokol: <b class="text-royal">BLE UART</b></span>
+    </footer>
+
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT: WEB BLUETOOTH UART, VISUAL TONG, CHART, LOG   -->
+  <!-- JAVASCRIPT: WEB BLUETOOTH UART, VISUAL TONG, CHART, AUDIO -->
   <!-- ========================================================= -->
   <script>
     (function () {
       'use strict';
 
       /* =======================================================
-         1. KONSTANTA & STATE APLIKASI
+         1. KONSTANTA & STATE APLIKASI (SINGLE SOURCE OF TRUTH)
       ======================================================= */
       const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
       const UART_TX_CHAR_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
@@ -712,16 +868,20 @@
         rxCount: 0,
 
         // Status Tong Sampah
-        simMode: true,          // Default ON agar langsung bisa dicoba
-        trashCount: 0,
-        todayTotal: 0,
+        simMode: true,            // Default ON agar langsung bisa dicoba
+        soundEnabled: true,       // Efek suara Web Audio ceria
+        trashCount: 0,            // 0..10
+        todayTotal: 0,            // Akumulasi total sampah hari ini
+        resetCount: 0,            // Jumlah tong dikosongkan
         lidOpen: false,
         lidTimer: null,
+        lastManualActionAt: 0,    // Cegah paket DATA: lama menimpa hitungan baru
+        hasRemoteNonZero: false,  // Lacak apakah Micro:bit pernah mengirim angka > 0
 
         // Data Grafik & Riwayat
-        chartData: [],          // { time, count, type: 'add'|'full'|'reset', label }
-        chartBarsMeta: [],      // Koordinat batang untuk deteksi hover tooltip
-        activities: [],         // { time, text, badge, tone }
+        chartData: [],            // { time, count, type: 'add'|'full'|'reset', label }
+        chartBarsMeta: [],        // Koordinat batang untuk tooltip hover
+        activities: [],           // { time, text, badge, tone }
       };
 
       const textEncoder = new TextEncoder();
@@ -742,12 +902,18 @@
         btnBleScanAll: document.getElementById('btn-ble-scan-all'),
         btnSimToggle: document.getElementById('btn-sim-toggle'),
         simLabel: document.getElementById('sim-label'),
+        btnSoundToggle: document.getElementById('btn-sound-toggle'),
+
+        ecoRankBadge: document.getElementById('eco-rank-badge'),
+        ecoProgressText: document.getElementById('eco-progress-text'),
+        ecoStarsContainer: document.getElementById('eco-stars-container'),
 
         fullStatusBanner: document.getElementById('full-status-banner'),
         btnBannerReset: document.getElementById('btn-banner-reset'),
 
         // Kolom Kiri (Visual & Kontrol Tong)
         binLidPill: document.getElementById('bin-lid-pill'),
+        binSpeechText: document.getElementById('bin-speech-text'),
         binSvgContainer: document.getElementById('bin-svg-container'),
         binFillGroup: document.getElementById('bin-fill-group'),
         fillStopTop: document.getElementById('fill-stop-top'),
@@ -768,11 +934,19 @@
         btnLidClose: document.getElementById('btn-lid-close'),
         simActionBox: document.getElementById('sim-action-box'),
         btnSimIr: document.getElementById('btn-sim-ir'),
+        btnSimFillFull: document.getElementById('btn-sim-fill-full'),
 
         // Kolom Kanan (Statistik, Grafik, Riwayat)
         statCurrent: document.getElementById('stat-current'),
+        statCurrentBar: document.getElementById('stat-current-bar'),
         statCapacity: document.getElementById('stat-capacity'),
+        statRemaining: document.getElementById('stat-remaining'),
         statToday: document.getElementById('stat-today'),
+        statStatusCard: document.getElementById('stat-status-card'),
+        statStatusIcon: document.getElementById('stat-status-icon'),
+        statStatusText: document.getElementById('stat-status-text'),
+        statResetCount: document.getElementById('stat-reset-count'),
+
         btnClearChart: document.getElementById('btn-clear-chart'),
         btnClearHistory: document.getElementById('btn-clear-history'),
         chartWrapper: document.getElementById('chart-wrapper'),
@@ -781,7 +955,6 @@
         chartEmptyState: document.getElementById('chart-empty-state'),
         chartCountLabel: document.getElementById('chart-count-label'),
         activityList: document.getElementById('activity-list'),
-        activityEmpty: document.getElementById('activity-empty'),
         historyBadge: document.getElementById('history-badge'),
 
         // Monitor UART
@@ -795,7 +968,49 @@
       };
 
       /* =======================================================
-         3. UTILITAS TOAST, LOG, & WAKTU
+         3. EFEK SUARA CERIA (WEB AUDIO API — TANPA FILE LUAR)
+      ======================================================= */
+      let audioCtx = null;
+      function playSound(kind) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const playTone = (freq, start, dur, type = 'triangle', vol = 0.14) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now + start);
+            gain.gain.setValueAtTime(vol, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + start);
+            osc.stop(now + start + dur);
+          };
+
+          if (kind === 'add') {
+            playTone(523.25, 0, 0.12, 'triangle', 0.14);
+            playTone(659.25, 0.08, 0.16, 'triangle', 0.15);
+          } else if (kind === 'full') {
+            playTone(330, 0, 0.14, 'sawtooth', 0.10);
+            playTone(261.6, 0.15, 0.25, 'sawtooth', 0.10);
+          } else if (kind === 'reset') {
+            playTone(523.25, 0, 0.11, 'sine', 0.13);
+            playTone(659.25, 0.09, 0.11, 'sine', 0.13);
+            playTone(783.99, 0.18, 0.22, 'sine', 0.15);
+          }
+        } catch (_) {
+          // Abaikan jika browser membatasi audio otomatis
+        }
+      }
+
+      /* =======================================================
+         4. UTILITAS TOAST, LOG, ANIMASI POP, & WAKTU
       ======================================================= */
       function nowTimeStr() {
         return new Date().toTimeString().slice(0, 8);
@@ -808,7 +1023,22 @@
           .replace(/>/g, '&gt;');
       }
 
-      function showToast(message, type = 'info', duration = 3200) {
+      function triggerPopClass(node, cls = 'num-pop') {
+        if (!node) return;
+        node.classList.remove(cls);
+        void node.offsetWidth;
+        node.classList.add(cls);
+      }
+
+      function spawnPlusOneBadge(text = '+1 ✨') {
+        const badge = document.createElement('div');
+        badge.className = 'float-plus-badge play-pill bg-[#FBBF24] text-navy font-display font-bold text-lg sm:text-xl px-3.5 py-1';
+        badge.textContent = text;
+        el.binSvgContainer.appendChild(badge);
+        setTimeout(() => badge.remove(), 980);
+      }
+
+      function showToast(message, type = 'info', duration = 3000) {
         const container = document.getElementById('toast-container');
         const styles = {
           info: 'bg-white text-navy',
@@ -857,7 +1087,7 @@
       }
 
       /* =======================================================
-         4. CEK DUKUNGAN WEB BLUETOOTH
+         5. CEK DUKUNGAN WEB BLUETOOTH
       ======================================================= */
       function checkBluetoothSupport() {
         const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -882,7 +1112,7 @@
       }
 
       /* =======================================================
-         5. WEB BLUETOOTH MICRO:BIT UART (AUTO-DETECT + QUEUE)
+         6. WEB BLUETOOTH MICRO:BIT UART (AUTO-DETECT + QUEUE)
       ======================================================= */
       async function connectBluetooth(scanAll = false) {
         if (!checkBluetoothSupport()) {
@@ -916,7 +1146,6 @@
           const service = await server.getPrimaryService(UART_SERVICE_UUID);
           state.service = service;
 
-          // Auto-deteksi karakteristik Notify/Indicate (TX) & Write (RX) + fallback UUID standar Micro:bit
           const chars = await service.getCharacteristics();
           let foundWrite = null;
           let foundNotify = null;
@@ -955,8 +1184,8 @@
           state.connected = true;
           state.connecting = false;
           state.rxBuffer = '';
+          state.hasRemoteNonZero = false;
 
-          // Otomatis matikan Mode Simulasi saat Bluetooth tersambung
           if (state.simMode) {
             setSimMode(false, true);
           }
@@ -1013,19 +1242,19 @@
       /* Antrean Kirim Serial (Promise Write Queue + Chunk Maks 20 Byte) */
       function sendCommand(rawCmd) {
         const cmd = String(rawCmd).trim();
-        if (!cmd) return;
+        if (!cmd) return false;
 
         if (!state.connected) {
           if (state.simMode) {
             addLog('TX', `${cmd} (Simulasi)`);
             handleSimulatedCommand(cmd);
-          } else {
-            showToast('Hubungkan Bluetooth atau aktifkan Mode Simulasi dulu!', 'warn', 2600);
+            return true;
           }
-          return;
+          showToast('Hubungkan Bluetooth atau aktifkan Mode Simulasi dulu!', 'warn', 2600);
+          return false;
         }
 
-        if (!state.writeChar) return;
+        if (!state.writeChar) return false;
 
         const encoded = textEncoder.encode(cmd + '\n');
         const CHUNK_SIZE = 20;
@@ -1042,6 +1271,8 @@
           .catch((err) => {
             addLog('ERR', `Gagal kirim "${cmd}": ${err.message || err}`);
           });
+
+        return true;
       }
 
       async function writeChunk(ch, chunk) {
@@ -1057,7 +1288,7 @@
         }
       }
 
-      /* Line-Buffer Parser untuk Data Masuk dari Micro:bit */
+      /* Line-Buffer Parser untuk Semua Format Data dari Micro:bit */
       function handleIncomingBLEData(event) {
         try {
           const str = textDecoder.decode(event.target.value, { stream: true });
@@ -1080,73 +1311,66 @@
       function processIncomingLine(line) {
         const clean = line.trim();
         if (!clean) return;
+        const upper = clean.toUpperCase();
 
-        // 1. Format "SAMPAH:<angka>" atau angka mentah "0".."10"
+        // 1. Format Event Langsung: "BUKA", "OPEN", "IR", "DETECT", "+1"
+        if (upper === 'BUKA' || upper === 'OPEN' || upper === 'IR' || upper === 'DETECT' || upper === '+1') {
+          recordTrashIncrease(state.trashCount + 1, 'Sensor IR P5', 'IR P5');
+          return;
+        }
+
+        // 2. Format "RESET" / "BUANG"
+        if (upper.startsWith('RESET') || upper.startsWith('BUANG')) {
+          applyBinReset(true);
+          return;
+        }
+
+        // 3. Format "PENUH" / "FULL"
+        if (upper.startsWith('PENUH') || upper.startsWith('FULL')) {
+          recordFullLocked();
+          return;
+        }
+
+        // 4. Format "SAMPAH:<n>", "JUMLAH:<n>", "COUNT:<n>", "BIN:<n>", atau angka murni "0".."10"
         let parsedVal = null;
-        if (clean.toUpperCase().startsWith('SAMPAH:')) {
-          parsedVal = parseInt(clean.slice(7).trim(), 10);
+        const prefixMatch = upper.match(/^(?:SAMPAH|JUMLAH|COUNT|BIN|TRASH)\s*[:=]\s*(\d+)/);
+        if (prefixMatch) {
+          parsedVal = parseInt(prefixMatch[1], 10);
         } else if (/^\d+$/.test(clean)) {
           parsedVal = parseInt(clean, 10);
         }
 
         if (parsedVal !== null && !Number.isNaN(parsedVal)) {
           const clamped = Math.max(0, Math.min(MAX_TRASH, parsedVal));
+          if (clamped > 0) state.hasRemoteNonZero = true;
+
           if (clamped === 0) {
-            if (state.trashCount > 0) applyBinReset(false);
-          } else if (clamped > state.trashCount) {
-            // Idempoten: hanya proses jika angka baru lebih besar (misal dari sensor IR P5 fisik)
-            const added = clamped - state.trashCount;
-            state.trashCount = clamped;
-            state.todayTotal += added;
-            pushChartPoint(clamped, clamped >= MAX_TRASH ? 'full' : 'add', `IR P5 #${clamped}`);
-            pushActivity(`Sampah #${clamped} masuk via Sensor IR P5`, `+${added}`, 'blue');
-            triggerLidOpenThenClose(1000);
-            fireConfetti(clamped >= MAX_TRASH ? 75 : 38);
-
-            if (clamped >= MAX_TRASH) {
-              pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
-              showToast('PENUH (10/10) — Servo Terkunci! Kosongkan tong dulu.', 'error', 4000);
-              triggerBinShake();
-            } else {
-              showToast(`Sampah #${clamped} masuk! (${clamped * 10}%)`, 'success', 2200);
+            // Jangan hapus hitungan jika baru saja ditekan manual atau Micro:bit tidak mengirim angka > 0
+            const recentlyManual = Date.now() - state.lastManualActionAt < 3500;
+            if (state.trashCount > 0 && state.hasRemoteNonZero && !recentlyManual) {
+              applyBinReset(true);
             }
-            renderAll();
+          } else if (clamped > state.trashCount) {
+            recordTrashIncrease(clamped, 'Sensor IR P5', `IR P5 #${clamped}`);
           }
           return;
         }
 
-        // 2. Format "RESET"
-        if (clean.toUpperCase().startsWith('RESET')) {
-          applyBinReset(false);
-          return;
-        }
-
-        // 3. Format "PENUH"
-        if (clean.toUpperCase().startsWith('PENUH')) {
-          const alreadyFull = state.trashCount >= MAX_TRASH;
-          state.trashCount = MAX_TRASH;
-          setLidOpen(false);
-          triggerBinShake();
-          if (!alreadyFull) {
-            pushChartPoint(MAX_TRASH, 'full', 'Penuh 10/10');
-            pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
-          }
-          showToast('PENUH (10/10) — Servo Terkunci!', 'error', 4000);
-          renderAll();
-          return;
-        }
-
-        // 4. Format "DATA:<jarak>,<jumlahSampah>,<mode>"
-        if (clean.toUpperCase().startsWith('DATA:')) {
+        // 5. Format "DATA:<jarak>,<jumlahSampah>,<mode>"
+        if (upper.startsWith('DATA:')) {
           const parts = clean.slice(5).split(',');
           if (parts.length >= 2) {
             const val = parseInt(parts[1], 10);
             if (!Number.isNaN(val)) {
               const clamped = Math.max(0, Math.min(MAX_TRASH, val));
-              if (clamped !== state.trashCount) {
-                state.trashCount = clamped;
-                if (clamped >= MAX_TRASH) setLidOpen(false);
-                renderAll();
+              if (clamped > 0) state.hasRemoteNonZero = true;
+
+              const recentlyManual = Date.now() - state.lastManualActionAt < 3500;
+              if (clamped > state.trashCount) {
+                // Sinkronkan penuh: visual tong, isi tong, kapasitas, total & grafik ikut naik!
+                recordTrashIncrease(clamped, 'Sensor IR (DATA)', `IR #${clamped}`);
+              } else if (clamped === 0 && state.trashCount > 0 && state.hasRemoteNonZero && !recentlyManual) {
+                applyBinReset(true);
               }
             }
           }
@@ -1154,18 +1378,124 @@
       }
 
       /* =======================================================
-         6. MODE SIMULASI & AKSI TONG SAMPAH (SESUAI MAKECODE)
+         7. LOGIKA TERPUSAT TONG SAMPAH (VISUAL + STATS + GRAFIK)
       ======================================================= */
+      function recordTrashIncrease(targetCount, sourceLabel, chartLabel) {
+        if (state.trashCount >= MAX_TRASH) {
+          recordFullLocked();
+          return;
+        }
+
+        const clamped = Math.max(state.trashCount, Math.min(MAX_TRASH, targetCount));
+        const added = clamped - state.trashCount;
+        if (added <= 0) return;
+
+        state.trashCount = clamped;
+        state.todayTotal += added;
+
+        pushChartPoint(clamped, clamped >= MAX_TRASH ? 'full' : 'add', chartLabel || `Sampah #${clamped}`);
+        pushActivity(`Sampah #${clamped} masuk (${sourceLabel})`, `+${added}`, 'blue');
+
+        triggerLidOpenThenClose(1100);
+        triggerBinPop();
+        spawnPlusOneBadge(`+${added} ✨`);
+        fireConfetti(clamped >= MAX_TRASH ? 85 : 36);
+
+        if (clamped >= MAX_TRASH) {
+          playSound('full');
+          pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
+          showToast('PENUH (10/10) — Servo Terkunci! Kosongkan tong dulu.', 'error', 4000);
+          triggerBinShake();
+        } else {
+          playSound('add');
+          showToast(`Sampah #${clamped} masuk! Kapasitas sekarang ${clamped * 10}%`, 'success', 2200);
+        }
+
+        renderAll(true);
+      }
+
+      function recordFullLocked() {
+        const alreadyFull = state.trashCount >= MAX_TRASH;
+        const delta = MAX_TRASH - state.trashCount;
+        state.trashCount = MAX_TRASH;
+        if (delta > 0) state.todayTotal += delta;
+
+        setLidOpen(false);
+        triggerBinShake();
+        playSound('full');
+
+        if (!alreadyFull) {
+          pushChartPoint(MAX_TRASH, 'full', 'Penuh 10/10');
+          pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
+        }
+        showToast('PENUH (10/10) — Servo P2 Terkunci! Reset tong terlebih dahulu.', 'error', 3800);
+        renderAll(true);
+      }
+
+      function applyBinReset(recordHistory = true) {
+        clearTimeout(state.lidTimer);
+        const hadTrash = state.trashCount > 0;
+        state.trashCount = 0;
+        state.hasRemoteNonZero = false;
+        setLidOpen(false);
+
+        if (recordHistory) {
+          if (hadTrash) state.resetCount += 1;
+          pushChartPoint(0, 'reset', 'Dikosongkan');
+          pushActivity('Tong dikosongkan & di-reset ke 0/10', 'RESET', 'green');
+          fireConfetti(70);
+          playSound('reset');
+          showToast('Tong sampah berhasil dikosongkan & di-reset (0/10)!', 'success');
+        }
+        renderAll(true);
+      }
+
+      function handleManualOpen() {
+        if (state.trashCount >= MAX_TRASH) {
+          recordFullLocked();
+          return;
+        }
+        state.lastManualActionAt = Date.now();
+        const sent = sendCommand('buka');
+        if (!sent) return;
+
+        recordTrashIncrease(
+          state.trashCount + 1,
+          'Buka Manual Servo P2 (90°)',
+          `Manual #${state.trashCount + 1}`
+        );
+      }
+
+      function simulateIrEntry() {
+        if (state.trashCount >= MAX_TRASH) {
+          addLog('RX', 'PENUH (Simulasi IR P5)');
+          recordFullLocked();
+          return;
+        }
+        const nextVal = state.trashCount + 1;
+        addLog('RX', `SAMPAH:${nextVal} (Simulasi IR P5)`);
+        recordTrashIncrease(nextVal, 'Simulasi Sensor IR P5', `IR P5 #${nextVal}`);
+      }
+
+      function simulateFillToFull() {
+        if (state.trashCount >= MAX_TRASH) {
+          recordFullLocked();
+          return;
+        }
+        addLog('RX', 'SAMPAH:10 (Tes Cepat Penuh)');
+        recordTrashIncrease(MAX_TRASH, 'Tes Cepat Penuh (10/10)', 'Penuh 10/10');
+      }
+
       function setSimMode(enable, silent = false) {
         state.simMode = enable;
         el.simLabel.textContent = enable ? 'Simulasi: ON' : 'Simulasi: OFF';
         el.simActionBox.classList.toggle('hidden', !enable);
 
         if (enable) {
-          el.btnSimToggle.className = 'play-btn bg-mint text-white font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
+          el.btnSimToggle.className = 'play-btn bg-mint text-white font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5';
           if (!silent) showToast('Mode Simulasi AKTIF! Klik Simulasi Sensor IR P5 untuk tes.', 'success');
         } else {
-          el.btnSimToggle.className = 'play-btn bg-[#0F295C] text-sky-200 font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
+          el.btnSimToggle.className = 'play-btn bg-[#0F295C] text-sky-200 font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5';
           if (!silent) showToast('Mode Simulasi dimatikan.', 'info');
         }
         updateConnectionUI(state.connected ? 'connected' : 'disconnected');
@@ -1182,58 +1512,7 @@
         }
       }
 
-      function handleManualOpen() {
-        if (state.trashCount >= MAX_TRASH) {
-          triggerBinShake();
-          showToast('PENUH (10/10) — Servo Terkunci! Reset tong terlebih dahulu.', 'error', 3800);
-          return;
-        }
-        // Optimistik sesuai MakeCode: if jumlahBuka < 10: servo P2 = 90; jumlahBuka += 1
-        sendCommand('buka');
-        const nextVal = state.trashCount + 1;
-        state.trashCount = nextVal;
-        state.todayTotal += 1;
-        pushChartPoint(nextVal, nextVal >= MAX_TRASH ? 'full' : 'add', `Buka Manual #${nextVal}`);
-        pushActivity(`Buka Manual Servo P2 (90°) — Sampah #${nextVal}`, '+1', 'blue');
-        triggerLidOpenThenClose(1000);
-        fireConfetti(nextVal >= MAX_TRASH ? 75 : 38);
-
-        if (nextVal >= MAX_TRASH) {
-          pushActivity('Tong penuh 10/10 — Servo P2 terkunci', 'PENUH', 'red');
-          showToast('PENUH (10/10) — Servo Terkunci! Kosongkan tong dulu.', 'error', 4000);
-          triggerBinShake();
-        } else {
-          showToast(`Servo P2 terbuka (90°)! Isi tong: ${nextVal}/10`, 'success', 2200);
-        }
-        renderAll();
-      }
-
-      function simulateIrEntry() {
-        if (state.trashCount >= MAX_TRASH) {
-          addLog('RX', 'PENUH (Simulasi IR P5)');
-          processIncomingLine('PENUH');
-          return;
-        }
-        const nextVal = state.trashCount + 1;
-        addLog('RX', `SAMPAH:${nextVal} (Simulasi IR P5)`);
-        processIncomingLine(`SAMPAH:${nextVal}`);
-      }
-
-      function applyBinReset(fromUser = true) {
-        clearTimeout(state.lidTimer);
-        state.trashCount = 0;
-        setLidOpen(false);
-
-        if (fromUser) {
-          pushChartPoint(0, 'reset', 'Dikosongkan');
-          pushActivity('Tong dikosongkan & di-reset ke 0/10', 'RESET', 'green');
-          fireConfetti(65);
-          showToast('Tong sampah berhasil dikosongkan & di-reset (0/10)!', 'success');
-        }
-        renderAll();
-      }
-
-      function triggerLidOpenThenClose(ms = 1000) {
+      function triggerLidOpenThenClose(ms = 1100) {
         clearTimeout(state.lidTimer);
         setLidOpen(true);
         state.lidTimer = setTimeout(() => {
@@ -1259,15 +1538,21 @@
         el.binSvgContainer.classList.add('bin-shake');
       }
 
+      function triggerBinPop() {
+        el.binSvgContainer.classList.remove('bin-pop');
+        void el.binSvgContainer.offsetWidth;
+        el.binSvgContainer.classList.add('bin-pop');
+      }
+
       /* =======================================================
-         7. RENDER UI: KONEKSI, VISUAL TONG, STATISTIK, RIWAYAT
+         8. RENDER UI LENGKAP: VISUAL TONG, ANGKA, BINTANG, GRAFIK
       ======================================================= */
       function updateConnectionUI(status) {
         if (status === 'connected') {
           el.bleStatusDot.className = 'w-3 h-3 rounded-full bg-mint border-2 border-navy animate-pulse';
           el.bleStatusText.textContent = (state.device && state.device.name) || 'Terhubung';
           el.btnBleLabel.textContent = 'Putuskan';
-          el.btnBleConnect.className = 'play-btn bg-gradient-to-b from-[#FB7185] to-[#EF4444] text-white font-bold px-4 py-2 text-sm flex items-center gap-2';
+          el.btnBleConnect.className = 'play-btn bg-gradient-to-b from-[#FB7185] to-[#EF4444] text-white font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
         } else if (status === 'connecting') {
           el.bleStatusDot.className = 'w-3 h-3 rounded-full bg-goldBright border-2 border-navy animate-ping';
           el.bleStatusText.textContent = 'Mencari...';
@@ -1281,7 +1566,7 @@
             el.bleStatusText.textContent = 'Terputus';
           }
           el.btnBleLabel.textContent = 'Hubungkan Micro:bit';
-          el.btnBleConnect.className = 'play-btn bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] text-navy font-bold px-4 py-2 text-sm flex items-center gap-2';
+          el.btnBleConnect.className = 'play-btn bg-gradient-to-b from-[#FEF3C7] via-[#FBBF24] to-[#F59E0B] text-navy font-bold px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5';
         }
       }
 
@@ -1302,40 +1587,139 @@
         el.binDotsBar.innerHTML = '';
         for (let i = 1; i <= MAX_TRASH; i++) {
           const dot = document.createElement('div');
-          dot.className = 'h-3.5 rounded-full border-2 border-navy bg-skySoft transition-all duration-300';
+          dot.className = 'h-6 rounded-lg border-2 border-navy bg-skySoft text-[10px] font-display font-bold text-navy/50 flex items-center justify-center transition-all duration-300';
+          dot.textContent = String(i);
           dot.title = `Sampah ke-${i}`;
           el.binDotsBar.appendChild(dot);
         }
       }
 
-      function renderAll() {
+      function updateEcoStars() {
+        const thresholds = [2, 5, 10, 15, 20];
+        const stars = el.ecoStarsContainer.children;
+        let unlocked = 0;
+
+        for (let i = 0; i < thresholds.length; i++) {
+          const earned = state.todayTotal >= thresholds[i];
+          if (earned) unlocked++;
+          stars[i].style.opacity = earned ? '1' : '0.25';
+          stars[i].style.transform = earned ? 'scale(1.15)' : 'scale(0.95)';
+          stars[i].style.filter = earned ? 'drop-shadow(0 2px 0 #0F295C)' : 'grayscale(1)';
+        }
+
+        const ranks = [
+          'Pemula Bersih',
+          'Sobat Rapi',
+          'Penjaga Kebersihan',
+          'Juara Eco-Smart',
+          'Kapten Hijau',
+          'Legenda SweepyBin! 👑',
+        ];
+        el.ecoRankBadge.textContent = ranks[unlocked] || ranks[0];
+
+        const nextTarget = thresholds.find((t) => state.todayTotal < t);
+        if (nextTarget) {
+          el.ecoProgressText.textContent = `${state.todayTotal} sampah terkumpul · ${nextTarget - state.todayTotal} lagi untuk bintang emas berikutnya!`;
+        } else {
+          el.ecoProgressText.textContent = `Luar biasa! Semua 5 bintang emas telah diraih (${state.todayTotal} sampah hari ini)!`;
+        }
+      }
+
+      function renderAll(animatePop = false) {
         const count = state.trashCount;
         const pct = Math.round((count / MAX_TRASH) * 100);
+        const remaining = MAX_TRASH - count;
         const isFull = count >= MAX_TRASH;
 
-        // Banner Penuh
+        // 1. Banner Penuh
         el.fullStatusBanner.classList.toggle('hidden', !isFull);
 
-        // Angka Besar & Statistik
+        // 2. Angka Besar Visual Tong
         el.binBigCount.textContent = `${count} / ${MAX_TRASH}`;
         el.binBigPercent.textContent = `${pct}%`;
         el.binBigCount.className = isFull
-          ? 'font-display font-bold text-3xl sm:text-4xl text-coral'
-          : 'font-display font-bold text-3xl sm:text-4xl text-brightBlue';
+          ? 'font-display font-bold text-3xl sm:text-4xl text-coral inline-block'
+          : count >= 7
+          ? 'font-display font-bold text-3xl sm:text-4xl text-gold inline-block'
+          : 'font-display font-bold text-3xl sm:text-4xl text-brightBlue inline-block';
 
+        // 3. 4 Kartu Statistik Kanan
         el.statCurrent.textContent = `${count}/${MAX_TRASH}`;
-        el.statCapacity.textContent = `${pct}%`;
-        el.statToday.textContent = String(state.todayTotal);
+        el.statCurrentBar.style.width = `${pct}%`;
+        el.statCurrentBar.className = isFull
+          ? 'h-full bg-coral transition-all duration-500'
+          : count >= 7
+          ? 'h-full bg-goldBright transition-all duration-500'
+          : 'h-full bg-brightBlue transition-all duration-500';
 
-        // Nonaktifkan tombol Buka jika penuh 10/10
+        el.statCapacity.textContent = `${pct}%`;
+        el.statCapacity.className = isFull
+          ? 'font-display font-bold text-xl sm:text-2xl text-coral inline-block'
+          : count >= 7
+          ? 'font-display font-bold text-xl sm:text-2xl text-gold inline-block'
+          : 'font-display font-bold text-xl sm:text-2xl text-mint inline-block';
+        el.statRemaining.textContent = isFull ? 'Tong penuh!' : `Sisa ${remaining} slot`;
+
+        el.statToday.textContent = String(state.todayTotal);
+        el.statResetCount.textContent = `${state.resetCount}x dikosongkan`;
+
+        if (count === 0) {
+          el.statStatusIcon.textContent = '✨';
+          el.statStatusText.textContent = 'Kosong';
+          el.statStatusText.className = 'font-display font-bold text-base sm:text-lg text-royal leading-tight';
+        } else if (count <= 6) {
+          el.statStatusIcon.textContent = '💙';
+          el.statStatusText.textContent = 'Aman';
+          el.statStatusText.className = 'font-display font-bold text-base sm:text-lg text-mint leading-tight';
+        } else if (count <= 9) {
+          el.statStatusIcon.textContent = '⚡';
+          el.statStatusText.textContent = 'Hampir Penuh';
+          el.statStatusText.className = 'font-display font-bold text-base sm:text-lg text-gold leading-tight';
+        } else {
+          el.statStatusIcon.textContent = '🔒';
+          el.statStatusText.textContent = 'PENUH!';
+          el.statStatusText.className = 'font-display font-bold text-base sm:text-lg text-coral leading-tight';
+        }
+
+        if (animatePop) {
+          triggerPopClass(el.binBigCount);
+          triggerPopClass(el.binBigPercent);
+          triggerPopClass(el.statCurrent);
+          triggerPopClass(el.statCapacity);
+          triggerPopClass(el.statToday);
+        }
+
+        // 4. Gelembung Bicara Maskot
+        if (count === 0) {
+          el.binSpeechText.textContent = 'Aku masih kosong nih! Yuk buang sampah~ ✨';
+        } else if (count <= 3) {
+          el.binSpeechText.textContent = `Nyamm! Sudah ${count} sampah masuk. Makasih ya! 💙`;
+        } else if (count <= 6) {
+          el.binSpeechText.textContent = `Keren! Tong terisi ${pct}%. Semangat bersih-bersih! 🌟`;
+        } else if (count <= 9) {
+          el.binSpeechText.textContent = `Waduh ${count}/10, tinggal ${remaining} lagi penuh nih! 😅`;
+        } else {
+          el.binSpeechText.textContent = 'PENUH 10/10! Tutupku terkunci, kosongkan dulu ya! 🔒🚨';
+        }
+
+        // 5. Tombol Buka dinonaktifkan jika penuh 10/10
         el.btnLidOpen.disabled = isFull;
 
-        // Pengisian gelombang SVG (0% = 155px, 100% = -4px)
-        const maxOffset = 155;
-        const targetY = count === 0 ? maxOffset : Math.round(maxOffset - (count / MAX_TRASH) * (maxOffset + 4));
+        // 6. Pengisian Gelombang SVG Tong (Akurat 0%..100%, jelas terlihat sejak 1/10!)
+        // Inner clip: y=110 (atas) s/d y=258 (bawah), tinggi = 148px. Midline gelombang di y=116.
+        let targetY;
+        if (count === 0) {
+          targetY = 160; // Sepenuhnya di bawah y=258
+        } else if (count >= MAX_TRASH) {
+          targetY = -8;  // Penuh 100% sampai tepi atas
+        } else {
+          const fillTopY = 258 - (count / MAX_TRASH) * 148;
+          targetY = Math.round(fillTopY - 116);
+        }
+        el.binFillGroup.setAttribute('transform', `translate(0, ${targetY})`);
         el.binFillGroup.style.transform = `translateY(${targetY}px)`;
 
-        // Gradasi warna isi biru -> emas -> merah penuh
+        // Gradasi warna isi biru -> biru-emas -> emas-merah penuh
         if (count <= 5) {
           el.fillStopTop.setAttribute('stop-color', '#38BDF8');
           el.fillStopMid.setAttribute('stop-color', '#2563EB');
@@ -1350,34 +1734,35 @@
           el.fillStopBot.setAttribute('stop-color', '#EF4444');
         }
 
-        // Ekspresi Wajah Tong (0-4 senang, 5-7 semangat, 8-9 hampir penuh, 10 penuh)
-        el.binFaceIdle.classList.toggle('hidden', count > 4);
-        el.binFaceHappy.classList.toggle('hidden', count < 5 || count > 7);
-        el.binFaceAlmost.classList.toggle('hidden', count < 8 || count > 9);
+        // 7. Ekspresi Wajah & Gembok
+        el.binFaceIdle.classList.toggle('hidden', count > 3);
+        el.binFaceHappy.classList.toggle('hidden', count < 4 || count > 6);
+        el.binFaceAlmost.classList.toggle('hidden', count < 7 || count > 9);
         el.binFaceFull.classList.toggle('hidden', count < 10);
         el.binPadlock.classList.toggle('hidden', !isFull);
 
-        // Titik 1-10
+        // 8. Bar Segmen 1-10 Bernomor
         const dots = el.binDotsBar.children;
         for (let i = 0; i < dots.length; i++) {
           if (i >= count) {
-            dots[i].className = 'h-3.5 rounded-full border-2 border-navy bg-skySoft transition-all duration-300';
+            dots[i].className = 'h-6 rounded-lg border-2 border-navy bg-skySoft text-[10px] font-display font-bold text-navy/45 flex items-center justify-center transition-all duration-300';
           } else if (i < 6) {
-            dots[i].className = 'h-3.5 rounded-full border-2 border-navy bg-brightBlue transition-all duration-300';
+            dots[i].className = 'h-6 rounded-lg border-2 border-navy bg-brightBlue text-[10px] font-display font-bold text-white shadow-[0_2px_0_#0F295C] flex items-center justify-center transition-all duration-300';
           } else if (i < 9) {
-            dots[i].className = 'h-3.5 rounded-full border-2 border-navy bg-goldBright transition-all duration-300';
+            dots[i].className = 'h-6 rounded-lg border-2 border-navy bg-goldBright text-[10px] font-display font-bold text-navy shadow-[0_2px_0_#0F295C] flex items-center justify-center transition-all duration-300';
           } else {
-            dots[i].className = 'h-3.5 rounded-full border-2 border-navy bg-coral transition-all duration-300';
+            dots[i].className = 'h-6 rounded-lg border-2 border-navy bg-coral text-[10px] font-display font-bold text-white shadow-[0_2px_0_#0F295C] flex items-center justify-center transition-all duration-300';
           }
         }
 
+        updateEcoStars();
         updateLidPill();
         drawTrashChart();
         renderActivities();
       }
 
       /* =======================================================
-         8. DATA RIWAYAT & GRAFIK BATANG INTERAKTIF + TOOLTIP
+         9. DATA RIWAYAT & GRAFIK BATANG INTERAKTIF + TOOLTIP
       ======================================================= */
       function pushChartPoint(count, type, label) {
         state.chartData.push({
@@ -1418,7 +1803,7 @@
 
         el.activityList.innerHTML = state.activities
           .map((item) => `
-            <li class="flex items-center justify-between gap-2 bg-white border-2 border-navy/20 rounded-xl px-3 py-2">
+            <li class="flex items-center justify-between gap-2 bg-white border-2 border-navy/20 rounded-xl px-3 py-2 shadow-sm">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="font-mono text-[11px] text-navy/55 shrink-0">${item.time}</span>
                 <span class="truncate text-navy">${escapeHtml(item.text)}</span>
@@ -1466,7 +1851,7 @@
         for (let v = 0; v <= MAX_TRASH; v += 2) {
           const y = pad.top + plotH - (v / MAX_TRASH) * plotH;
           ctx.beginPath();
-          ctx.strokeStyle = v === MAX_TRASH ? 'rgba(239, 68, 68, 0.35)' : 'rgba(15, 41, 92, 0.10)';
+          ctx.strokeStyle = v === MAX_TRASH ? 'rgba(239, 68, 68, 0.38)' : 'rgba(15, 41, 92, 0.10)';
           ctx.lineWidth = v === MAX_TRASH ? 1.8 : 1;
           ctx.setLineDash(v === MAX_TRASH ? [5, 4] : []);
           ctx.moveTo(pad.left, y);
@@ -1514,13 +1899,11 @@
           ctx.strokeStyle = '#0F295C';
           ctx.stroke();
 
-          // Label nilai di atas batang
           ctx.fillStyle = '#0F295C';
           ctx.font = '700 11px Fredoka, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(item.type === 'reset' ? '♻️' : String(item.count), cx, Math.max(11, y - 10));
 
-          // Label waktu di sumbu X
           const step = data.length > 7 ? Math.ceil(data.length / 6) : 1;
           if (idx % step === 0 || idx === data.length - 1) {
             ctx.fillStyle = '#475569';
@@ -1542,7 +1925,6 @@
         ctx.closePath();
       }
 
-      // Tooltip Hover pada Canvas Grafik
       el.chartCanvas.addEventListener('mousemove', (e) => {
         const rect = el.chartCanvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
@@ -1554,7 +1936,7 @@
 
         if (hit) {
           el.chartTooltip.classList.remove('hidden');
-          el.chartTooltip.innerHTML = `${hit.item.label} · <b>${hit.item.count}/10</b> <span class="text-sky-300">(${hit.item.time})</span>`;
+          el.chartTooltip.innerHTML = `${escapeHtml(hit.item.label)} · <b>${hit.item.count}/10</b> <span class="text-sky-300">(${hit.item.time})</span>`;
           const leftPos = Math.min(rect.width - 150, Math.max(8, hit.cx - 60));
           const topPos = Math.max(6, hit.y - 34);
           el.chartTooltip.style.left = `${leftPos}px`;
@@ -1569,7 +1951,7 @@
       });
 
       /* =======================================================
-         9. EFEK KONFETI EMAS & BIRU
+         10. EFEK KONFETI EMAS & BIRU
       ======================================================= */
       const confetti = {
         canvas: document.getElementById('confetti-canvas'),
@@ -1585,7 +1967,7 @@
 
         const colors = ['#1E40AF', '#2563EB', '#38BDF8', '#F59E0B', '#FBBF24', '#FEF3C7', '#FFFFFF'];
         const ox = window.innerWidth * 0.5;
-        const oy = window.innerHeight * 0.35;
+        const oy = window.innerHeight * 0.32;
 
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -1647,20 +2029,27 @@
       }
 
       /* =======================================================
-         10. EVENT LISTENERS
+         11. EVENT LISTENERS
       ======================================================= */
       el.btnBleConnect.addEventListener('click', () => connectBluetooth(false));
       el.btnBleScanAll.addEventListener('click', () => connectBluetooth(true));
       el.btnSimToggle.addEventListener('click', () => setSimMode(!state.simMode));
 
-      el.btnResetBin.addEventListener('click', () => {
-        sendCommand('reset');
-        if (state.connected) applyBinReset(true);
+      el.btnSoundToggle.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.btnSoundToggle.textContent = state.soundEnabled ? '🔊' : '🔇';
+        showToast(state.soundEnabled ? 'Efek suara diaktifkan!' : 'Efek suara dimatikan.', 'info', 1800);
       });
-      el.btnBannerReset.addEventListener('click', () => {
-        sendCommand('reset');
-        if (state.connected) applyBinReset(true);
-      });
+
+      function handleResetClick() {
+        const sent = sendCommand('reset');
+        if (sent && state.connected) {
+          applyBinReset(true);
+        }
+      }
+
+      el.btnResetBin.addEventListener('click', handleResetClick);
+      el.btnBannerReset.addEventListener('click', handleResetClick);
 
       el.btnLidOpen.addEventListener('click', handleManualOpen);
 
@@ -1672,10 +2061,11 @@
       });
 
       el.btnSimIr.addEventListener('click', simulateIrEntry);
+      el.btnSimFillFull.addEventListener('click', simulateFillToFull);
 
       el.btnClearChart.addEventListener('click', () => {
         state.chartData = [];
-        renderAll();
+        renderAll(false);
         showToast('Grafik sampah berhasil dibersihkan!', 'info', 2200);
       });
 
@@ -1709,13 +2099,17 @@
       });
 
       /* =======================================================
-         11. INISIALISASI AWAL
+         12. INISIALISASI AWAL
       ======================================================= */
       window.addEventListener('load', () => {
-        initBinDots();
-        checkBluetoothSupport();
-        setSimMode(true, true);
-        renderAll();
+        try {
+          initBinDots();
+          checkBluetoothSupport();
+          setSimMode(true, true);
+          renderAll(false);
+        } catch (err) {
+          addLog('ERR', `Init error: ${err.message}`);
+        }
       });
     })();
   </script>
